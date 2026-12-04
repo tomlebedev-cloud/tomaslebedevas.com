@@ -126,6 +126,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .skip{position:absolute;left:12px;top:-60px;z-index:50;background:#000;color:#fff;padding:10px 16px;font-weight:600;font-size:14px;text-decoration:none}
 .skip:focus{top:12px}
 .nav a[aria-current="true"]{color:#000;box-shadow:inset 0 -2px 0 var(--accent);border-radius:0}
+.nav .nav-m{display:none}
 .nav a:hover{color:var(--accent);background:none;text-decoration:underline;text-underline-offset:6px}
 .langs{display:flex;gap:2px;padding:3px;background:var(--sky-50);border:1px solid var(--rule);border-radius:10px}
 .langs button{
@@ -315,13 +316,27 @@ footer{background:var(--white);border-top:1px solid #000}
 
 /* ---------- responsive ---------- */
 @media (max-width:1120px){
-  .nav{display:none}
+  /* The menu becomes a swipeable second row. Only that row sticks: the brand
+     and language row scrolls away (top is minus its height). */
+  html{scroll-padding-top:60px}
+  .topbar{top:-64px}
+  .topbar .wrap{flex-wrap:wrap;height:auto;gap:0 24px}
+  .brand{height:64px}
   .langs{margin-left:auto}
+  .nav{
+    order:3;position:relative;width:calc(100% + 64px);margin:0 -32px;padding:0 21px;
+    overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
+    border-top:1px solid var(--rule);
+  }
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:none;display:flex;align-items:center;height:44px;padding:0 11px;white-space:nowrap}
+  .nav .nav-m{display:flex}
+  .nav a:focus-visible{outline-offset:-3px}
 }
 @media (max-width:980px){
   .hero .wrap{grid-template-columns:1fr;gap:44px;padding-top:48px;padding-bottom:72px}
   .portrait-wrap{order:-1;justify-self:start;width:min(72%,280px)}
-  .portrait-tag{left:auto;right:-40px;bottom:24px}
+  .portrait-tag{left:auto;right:-40px;bottom:-32px}
   .split{grid-template-columns:1fr;gap:0}
   .split h2{margin-bottom:24px}
   .cards{grid-template-columns:1fr 1fr}
@@ -334,7 +349,12 @@ footer{background:var(--white);border-top:1px solid #000}
   .contact{padding:72px 0}
   .lede,.about-text{font-size:17.5px}
   .cards{grid-template-columns:1fr}
-  .book{grid-template-columns:1fr;gap:28px;padding:28px}
+  .nav{width:calc(100% + 40px);margin:0 -20px;padding:0 9px}
+  .book{grid-template-columns:1fr;gap:28px;padding:0 0 36px}
+  .book > div{display:flex;flex-direction:column}
+  .book .book-cta{order:1;margin:0 0 22px}
+  .book .book-top{order:0}
+  .book p{order:2}
   .cover-link{max-width:230px}
   .cover{width:150px}
   .book h3{font-size:32px}
@@ -342,6 +362,7 @@ footer{background:var(--white);border-top:1px solid #000}
 }
 @media (max-width:420px){
   .brand .name{display:none}
+  .topbar .wrap{column-gap:8px}
   .langs button{padding:7px 6px}
 }
 @media (pointer:coarse){
@@ -406,6 +427,7 @@ footer{background:var(--white);border-top:1px solid #000}
       <a href="#book" data-i18n="book.h">Book</a>
       <a href="#photography" data-i18n="photo.h">Photography</a>
       <a href="#exploring" data-i18n="explore.h">Exploring</a>
+      <a class="nav-m" href="#trainer" data-i18n="trainer.h">Personal trainer</a>
       <a href="#trainscience">TrainScience</a>
       <a href="#contact" data-i18n="contact.h">Contact</a>
     </nav>
@@ -534,7 +556,7 @@ footer{background:var(--white);border-top:1px solid #000}
         <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM1.5 21l7-12 4.6 7.6 2.6-3.9L22.5 21h-21z"/></svg></div>
         <h2 data-i18n="explore.h">Exploring</h2>
         <p data-i18n="explore.lead">Solo motorcycle journeys, filmed along the way. From Vilnius across Central Europe, over the Alps and the Pyrenees, down to Spain and Portugal, and back through Croatia and Hungary. Short clips from the road on Instagram.</p>
-        <p data-i18n="explore.pm">Next trips are planned on Peaks &amp; Miles: routes, distances and the best months, for people who train for their holidays. The latest example: a week in Sicily with a hike to the Etna craters.</p>
+        <p data-i18n="explore.pm">Next trips are planned on Peaks &amp; Miles: routes, distances and the best months, for people who train for their holidays. The latest trip there: ten days in Sicily, with a day on Etna.</p>
         <div class="links">
           <a class="btn btn-sm btn-primary" href="https://peaksandmiles.com/" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
@@ -584,7 +606,7 @@ footer{background:var(--white);border-top:1px solid #000}
       <article class="card" id="trainscience">
         <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v2h-1v5.3l5.6 9.4A2 2 0 0117.9 22H6.1a2 2 0 01-1.7-3.3L10 9.3V4H9V2zm3 8.5L8.6 16h6.8L12 10.5z"/></svg></div>
         <h2>TrainScience</h2>
-        <p data-i18n="ts.lead">A research-led training lab for longevity, strength and endurance. We read the new studies, turn them into protocols with clear intensity, volume and progression, coach people through them one-to-one or in small groups, and test before, during and after. A research digest tracks the latest papers and trials, refreshed every three weeks. New: a guided breathwork page and a client app where people follow their plan and message their coach.</p>
+        <p data-i18n="ts.lead">A research-led training lab for longevity, strength and endurance. We read the new studies, turn them into protocols with clear intensity, volume and progression, coach people through them one-to-one or in small groups, and test before, during and after. A research digest tracks the latest papers and trials, refreshed every three weeks. New: a guided breathwork page and a client app where people follow their plan, log their training and get messages from their coach.</p>
         <div class="links">
           <a class="btn btn-sm btn-primary" href="https://trainscience.com/" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
@@ -669,7 +691,7 @@ const I18N = {
     "photo.lead": "Fotografía de viajes, naturaleza y calle, reunida a lo largo de unos quince años de viaje. Cebras e hipopótamos en Tanzania, los callejones y el desierto de Marruecos, puertos y mercados en Italia, Estados Unidos y otros lugares. Una selección de 42 fotografías, agrupadas por lugar.",
     "explore.h": "Exploring",
     "explore.lead": "Viajes en solitario en moto, grabados por el camino. Desde Vilna a través de Europa Central, por los Alpes y los Pirineos, hasta España y Portugal, y de vuelta por Croacia y Hungría. Clips cortos de la carretera en Instagram.",
-    "explore.pm": "Los próximos viajes se planifican en Peaks & Miles: rutas, distancias y los mejores meses, para quienes entrenan para sus vacaciones. El último ejemplo: una semana en Sicilia con subida a los cráteres del Etna.",
+    "explore.pm": "Los próximos viajes se planifican en Peaks & Miles: rutas, distancias y los mejores meses, para quienes entrenan para sus vacaciones. El último viaje: diez días en Sicilia, con un día en el Etna.",
     "sport.h": "Thomson Athletics",
     "sport.tag": "La búsqueda de una forma física general de élite: logros, entrenamiento actual y metas.",
     "sport.lead": "Notas de mi propio entrenamiento: fuerza y resistencia en el gimnasio, corriendo, en bicicleta y en kayak. Maratones en Dresde, Ibiza, Vilna y Kaunas, con una mejor marca de 3:10, y una tirada de entrenamiento de 72 km en Tenerife. Lo próximo, en diciembre de 2026: cinco maratones en Tenerife, a ritmo suave y sin dolor, por diversión y no por el reloj. Planifico un ciclo, registro los datos y comparto lo que ha funcionado, y por qué.",
@@ -679,7 +701,7 @@ const I18N = {
     "trainer.cta": "Consultar sobre entrenamiento",
     "trainer.inperson": "Presencial en Vilna",
     "trainer.online": "En línea",
-    "ts.lead": "Un laboratorio de entrenamiento basado en la investigación, para longevidad, fuerza y resistencia. Leemos los estudios nuevos, los convertimos en protocolos con intensidad, volumen y progresión claros, acompañamos a las personas de forma individual o en grupos pequeños, y medimos antes, durante y después. Un resumen de investigación recoge los artículos y ensayos más recientes y se actualiza cada tres semanas. Novedades: una página de respiración guiada y una app para clientes donde seguir el plan y escribir al entrenador.",
+    "ts.lead": "Un laboratorio de entrenamiento basado en la investigación, para longevidad, fuerza y resistencia. Leemos los estudios nuevos, los convertimos en protocolos con intensidad, volumen y progresión claros, acompañamos a las personas de forma individual o en grupos pequeños, y medimos antes, durante y después. Un resumen de investigación recoge los artículos y ensayos más recientes y se actualiza cada tres semanas. Novedades: una página de respiración guiada y una app para clientes donde seguir el plan, registrar los entrenamientos y recibir mensajes del entrenador.",
     "ts.cta": "Últimos artículos",
     "music.lead": "Mi alias de trance: melódico, eufórico e inspirador, entre 132 y 140 BPM. El nombre viene de un osito de peluche rosa que recibí de niño en lugar de un regalo de cumpleaños y que fue mi talismán durante años. La historia está en la web, y los primeros temas se están produciendo.",
     "contact.h": "Contacto",
@@ -708,7 +730,7 @@ const I18N = {
     "photo.lead": "Reise-, Wildlife- und Straßenfotografie aus rund fünfzehn Jahren unterwegs. Zebras und Flusspferde in Tansania, Gassen und Wüste in Marokko, Häfen und Märkte in Italien, den USA und anderswo. Eine Auswahl von 42 Fotografien, nach Orten geordnet.",
     "explore.h": "Exploring",
     "explore.lead": "Motorradreisen allein, unterwegs gefilmt. Von Vilnius durch Mitteleuropa, über die Alpen und die Pyrenäen bis nach Spanien und Portugal und zurück über Kroatien und Ungarn. Kurze Clips von unterwegs auf Instagram.",
-    "explore.pm": "Die nächsten Reisen plane ich auf Peaks & Miles: Routen, Distanzen und die besten Monate, für alle, die für ihren Urlaub trainieren. Das neueste Beispiel: eine Woche Sizilien mit Wanderung zu den Ätna-Kratern.",
+    "explore.pm": "Die nächsten Reisen plane ich auf Peaks & Miles: Routen, Distanzen und die besten Monate, für alle, die für ihren Urlaub trainieren. Die neueste Reise dort: zehn Tage Sizilien, mit einem Tag am Ätna.",
     "sport.h": "Thomson Athletics",
     "sport.tag": "Auf dem Weg zu allgemeiner Fitness auf Spitzenniveau: Erfolge, aktuelles Training, nächste Ziele.",
     "sport.lead": "Notizen aus meinem eigenen Training: Kraft und Ausdauer im Studio, auf der Straße, auf dem Rad und im Kajak. Marathons in Dresden, Ibiza, Vilnius und Kaunas mit einer Bestzeit von 3:10 sowie ein 72-km-Trainingslauf auf Teneriffa. Als Nächstes, im Dezember 2026: fünf Marathons auf Teneriffa, locker und schmerzfrei, zum Spaß statt für die Uhr. Ich plane einen Zyklus, erfasse die Daten und teile, was sich bewährt hat, und warum.",
@@ -718,7 +740,7 @@ const I18N = {
     "trainer.cta": "Training anfragen",
     "trainer.inperson": "Vor Ort in Vilnius",
     "trainer.online": "Online",
-    "ts.lead": "Ein forschungsbasiertes Trainingslabor für Langlebigkeit, Kraft und Ausdauer. Wir lesen neue Studien, machen daraus Protokolle mit klarer Intensität, klarem Umfang und klarer Progression, betreuen Menschen einzeln oder in kleinen Gruppen und testen vorher, währenddessen und danach. Ein Research-Digest sammelt die neuesten Studien und Trials und wird alle drei Wochen aktualisiert. Neu: eine geführte Atemübungsseite und eine Kunden-App, in der man seinem Plan folgt und dem Coach schreibt.",
+    "ts.lead": "Ein forschungsbasiertes Trainingslabor für Langlebigkeit, Kraft und Ausdauer. Wir lesen neue Studien, machen daraus Protokolle mit klarer Intensität, klarem Umfang und klarer Progression, betreuen Menschen einzeln oder in kleinen Gruppen und testen vorher, währenddessen und danach. Ein Research-Digest sammelt die neuesten Studien und Trials und wird alle drei Wochen aktualisiert. Neu: eine geführte Atemübungsseite und eine Kunden-App, in der man seinem Plan folgt, das Training protokolliert und Nachrichten vom Coach bekommt.",
     "ts.cta": "Neueste Studien",
     "music.lead": "Mein Trance-Alias: melodisch, euphorisch und inspirierend, zwischen 132 und 140 BPM. Der Name stammt von einem rosa Teddybären, den ich als Kind statt eines Geburtstagsgeschenks bekam und der jahrelang mein Talisman war. Die Geschichte steht auf der Website, die ersten Tracks entstehen gerade im Studio.",
     "contact.h": "Kontakt",
@@ -747,7 +769,7 @@ const I18N = {
     "photo.lead": "Photographie de voyage, animalière et de rue, réunie au fil d'une quinzaine d'années sur la route. Zèbres et hippopotames en Tanzanie, ruelles et désert au Maroc, ports et marchés en Italie, aux États-Unis et ailleurs. Une sélection de 42 photographies, classées par lieu.",
     "explore.h": "Exploring",
     "explore.lead": "Voyages à moto en solitaire, filmés en route. De Vilnius à travers l'Europe centrale, par les Alpes et les Pyrénées, jusqu'en Espagne et au Portugal, puis retour par la Croatie et la Hongrie. De courts clips de la route sur Instagram.",
-    "explore.pm": "Les prochains voyages se préparent sur Peaks & Miles : itinéraires, distances et meilleurs mois, pour ceux qui s'entraînent pour leurs vacances. Dernier exemple : une semaine en Sicile avec une randonnée jusqu'aux cratères de l'Etna.",
+    "explore.pm": "Les prochains voyages se préparent sur Peaks & Miles : itinéraires, distances et meilleurs mois, pour ceux qui s'entraînent pour leurs vacances. Dernier voyage : dix jours en Sicile, dont une journée sur l'Etna.",
     "sport.h": "Thomson Athletics",
     "sport.tag": "La quête d'une condition physique générale d'élite : réalisations, entraînement actuel, objectifs.",
     "sport.lead": "Notes tirées de mon propre entraînement : force et endurance en salle, sur la route, à vélo et en kayak. Des marathons à Dresde, Ibiza, Vilnius et Kaunas, avec un meilleur temps de 3 h 10, et une sortie d'entraînement de 72 km à Tenerife. Prochaine étape, en décembre 2026 : cinq marathons à Tenerife, en douceur et sans douleur, pour le plaisir plutôt que pour le chrono. Je planifie un cycle, je relève les données et je partage ce qui a tenu, et pourquoi.",
@@ -757,7 +779,7 @@ const I18N = {
     "trainer.cta": "Me contacter pour un entraînement",
     "trainer.inperson": "En personne à Vilnius",
     "trainer.online": "En ligne",
-    "ts.lead": "Un laboratoire d'entraînement fondé sur la recherche, pour la longévité, la force et l'endurance. Nous lisons les nouvelles études, les traduisons en protocoles avec une intensité, un volume et une progression clairs, accompagnons chacun en individuel ou en petit groupe, et mesurons avant, pendant et après. Une veille scientifique rassemble les derniers articles et essais, mise à jour toutes les trois semaines. Nouveau : une page de respiration guidée et une appli client pour suivre son plan et écrire à son coach.",
+    "ts.lead": "Un laboratoire d'entraînement fondé sur la recherche, pour la longévité, la force et l'endurance. Nous lisons les nouvelles études, les traduisons en protocoles avec une intensité, un volume et une progression clairs, accompagnons chacun en individuel ou en petit groupe, et mesurons avant, pendant et après. Une veille scientifique rassemble les derniers articles et essais, mise à jour toutes les trois semaines. Nouveau : une page de respiration guidée et une appli client pour suivre son plan, noter ses séances et recevoir les messages de son coach.",
     "ts.cta": "Derniers articles",
     "music.lead": "Mon alias trance : mélodique, euphorique et inspirant, entre 132 et 140 BPM. Le nom vient d'un ours en peluche rose reçu enfant à la place d'un cadeau d'anniversaire, devenu mon talisman pendant des années. L'histoire est sur le site, et les premiers morceaux sont en studio.",
     "contact.h": "Contact",
@@ -785,7 +807,7 @@ const I18N = {
     "photo.lead": "Kelionių, laukinės gamtos ir gatvės fotografija, per maždaug penkiolika metų sukaupta kelyje. Zebrai ir begemotai Tanzanijoje, Maroko skersgatviai ir dykuma, uostai ir turgūs Italijoje, Jungtinėse Valstijose ir kitur. 42 nuotraukų atranka, sugrupuota pagal vietas.",
     "explore.h": "Exploring",
     "explore.lead": "Pavienės kelionės motociklu, filmuojamos pakeliui. Iš Vilniaus per Vidurio Europą, per Alpes ir Pirėnus iki Ispanijos ir Portugalijos, o atgal per Kroatiją ir Vengriją. Trumpi vaizdo įrašai iš kelio „Instagram“.",
-    "explore.pm": "Kitos kelionės planuojamos „Peaks & Miles“: maršrutai, atstumai ir geriausi mėnesiai tiems, kurie treniruojasi savo atostogoms. Naujausias pavyzdys: savaitė Sicilijoje su žygiu prie Etnos kraterių.",
+    "explore.pm": "Kitos kelionės planuojamos „Peaks & Miles“: maršrutai, atstumai ir geriausi mėnesiai tiems, kurie treniruojasi savo atostogoms. Naujausia kelionė: dešimt dienų Sicilijoje, viena iš jų – ant Etnos.",
     "sport.h": "Thomson Athletics",
     "sport.tag": "Siekis elitinio bendro fizinio pasirengimo: pasiekimai, dabartinės treniruotės, ateities tikslai.",
     "sport.lead": "Užrašai iš mano paties treniruočių: jėga ir ištvermė sporto salėje, kelyje, dviračiu ir baidare. Maratonai Drezdene, Ibicoje, Vilniuje ir Kaune, geriausias laikas 3:10, ir 72 km treniruotė Tenerifėje. Toliau, 2026 m. gruodį: penki maratonai Tenerifėje, ramiu tempu ir be skausmo, dėl malonumo, o ne dėl laiko. Planuoju ciklą, fiksuoju duomenis ir dalinuosi tuo, kas pasiteisino, ir kodėl.",
@@ -795,7 +817,7 @@ const I18N = {
     "trainer.cta": "Klausti dėl treniruočių",
     "trainer.inperson": "Gyvai, Vilniuje",
     "trainer.online": "Nuotoliu",
-    "ts.lead": "Moksliniais tyrimais grįsta treniruočių laboratorija ilgaamžiškumui, jėgai ir ištvermei. Skaitome naujus tyrimus, paverčiame juos protokolais su aiškiu intensyvumu, apimtimi ir progresija, treniruojame žmones individualiai ar mažose grupėse, o testus darome prieš, per ir po. Tyrimų apžvalga seka naujausius straipsnius ir klinikinius tyrimus ir atnaujinama kas tris savaites. Nauja: kvėpavimo pratimų puslapis ir kliento programėlė, kurioje sekamas planas ir rašoma treneriui.",
+    "ts.lead": "Moksliniais tyrimais grįsta treniruočių laboratorija ilgaamžiškumui, jėgai ir ištvermei. Skaitome naujus tyrimus, paverčiame juos protokolais su aiškiu intensyvumu, apimtimi ir progresija, treniruojame žmones individualiai ar mažose grupėse, o testus darome prieš, per ir po. Tyrimų apžvalga seka naujausius straipsnius ir klinikinius tyrimus ir atnaujinama kas tris savaites. Nauja: kvėpavimo pratimų puslapis ir kliento programėlė, kurioje matomas planas, žymimos treniruotės ir gaunamos trenerio žinutės.",
     "ts.cta": "Naujausi straipsniai",
     "music.lead": "Mano trance slapyvardis: melodingas, euforiškas ir įkvepiantis, 132–140 BPM diapazone. Vardas kilo nuo rožinio pliušinio meškiuko, kurį vaikystėje gavau vietoj gimtadienio dovanos ir kuris daug metų buvo mano talismanas. Istorija yra svetainėje, o pirmieji kūriniai kuriami studijoje.",
     "contact.h": "Kontaktai",
@@ -898,6 +920,9 @@ setLang(initialLang());
       if (a && e.isIntersecting) {
         Object.keys(links).forEach(function(k){ links[k].removeAttribute("aria-current"); });
         a.setAttribute("aria-current", "true");
+        // On phones the menu is a swipeable strip: keep the current item in sight.
+        const nav = a.parentNode;
+        if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
       }
     });
   }, { rootMargin: "-35% 0px -55% 0px" });

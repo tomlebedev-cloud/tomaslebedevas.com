@@ -35,6 +35,9 @@ tekstai (Source Serif 4), pagalbinis tekstas Inter. Vienintelis spalvos akcentas
 mėlyna `--accent: #1F4FD8` (ta pati kaip ant knygos viršelio): skyrių numeriai, nuorodos,
 eyebrow, aktyvus meniu punktas; juodame fone šviesesnė `--accent-light: #7C98F2`.
 Spalvoti lieka tik portretas (su juodu poslinkio bloku) ir knygos viršelis.
+Iki 1120 px pločio meniu yra antra, pirštu slenkama eilutė po kalbomis; slinkus žemyn lieka tik ji
+(`.topbar{top:-64px}`). Nuoroda į trenerio kortelę (`.nav-m`) rodoma tik ten, kompiuterio meniu jai nėra vietos.
+Telefone pirkimo mygtukai yra virš knygos aprašymo (CSS `order`).
 Senieji kintamųjų vardai (`--sky-*`, `--sand-*`, `--blue-*`, `--navy`) palikti, bet jų
 reikšmės dabar pilkos/juodos. Skyrių numeriai (01–09) generuojami CSS skaitikliu, todėl
 pridėjus kortelę persinumeruoja patys. Tamsios temos nėra sąmoningai.
