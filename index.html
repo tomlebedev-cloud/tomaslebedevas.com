@@ -14,7 +14,28 @@
 <meta property="og:image:alt" content="Tomas Lebedevas: author, trainer and photographer. The Reserve, TrainScience, Tedey Thomson">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://tomaslebedevas.com/">
+<meta property="og:locale" content="en_US">
 <link rel="canonical" href="https://tomaslebedevas.com/">
+<link rel="alternate" hreflang="en" href="https://tomaslebedevas.com/">
+<link rel="alternate" hreflang="lt" href="https://tomaslebedevas.com/lt/">
+<link rel="alternate" hreflang="x-default" href="https://tomaslebedevas.com/">
+<script>
+// Language: ?lang= first, then the saved choice, then the browser's languages, then English.
+// Lithuanian has its own page at /lt/ (built by tools/build-lt.mjs), so it is sent there.
+var initialLang = (function(){
+  var known = ["en", "es", "de", "fr", "lt"], asked = /[?&]lang=([a-z]{2})\b/.exec(location.search), list = [];
+  if (asked) list.push(asked[1]);
+  try { list.push(localStorage.getItem("lang")); } catch (e) {}
+  list = list.concat(navigator.languages || [navigator.language]);
+  var lang = "en";
+  for (var i = 0; i < list.length; i++) {
+    var code = String(list[i]).slice(0, 2).toLowerCase();
+    if (known.indexOf(code) !== -1) { lang = code; break; }
+  }
+  if (lang === "lt" && /^http/.test(location.protocol)) location.replace("/lt/" + location.hash);
+  return lang;
+})();
+</script>
 <meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -129,13 +150,14 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .nav .nav-m{display:none}
 .nav a:hover{color:var(--accent);background:none;text-decoration:underline;text-underline-offset:6px}
 .langs{display:flex;gap:2px;padding:3px;background:var(--sky-50);border:1px solid var(--rule);border-radius:10px}
-.langs button{
+.langs>*{
   font:600 11.5px/1 var(--sans);letter-spacing:.06em;
+  display:flex;align-items:center;justify-content:center;
   background:none;border:0;padding:7px 8px;border-radius:7px;
-  color:var(--muted);cursor:pointer;
+  color:var(--muted);cursor:pointer;text-decoration:none;
 }
-.langs button:hover{color:var(--navy)}
-.langs button[aria-current="true"]{background:var(--white);color:var(--blue-700);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.langs>*:hover{color:var(--navy)}
+.langs>*[aria-current="true"]{background:var(--white);color:var(--blue-700);box-shadow:0 1px 3px rgba(0,0,0,.14)}
 
 /* ---------- hero ---------- */
 .hero{
@@ -363,13 +385,13 @@ footer{background:var(--white);border-top:1px solid #000}
 @media (max-width:420px){
   .brand .name{display:none}
   .topbar .wrap{column-gap:8px}
-  .langs button{padding:7px 6px}
+  .langs>*{padding:7px 6px}
 }
 @media (pointer:coarse){
   /* Finger-sized targets: 44px wide, and the ::after reaches over the pill's
      padding so the whole 44px-high switcher is tappable. */
-  .langs button{position:relative;min-width:44px;min-height:38px;padding:7px 6px}
-  .langs button::after{content:"";position:absolute;inset:-3px 0}
+  .langs>*{position:relative;min-width:44px;min-height:38px;padding:7px 6px}
+  .langs>*::after{content:"";position:absolute;inset:-3px 0}
 }
 @media print{
   @page{margin:14mm 16mm}
@@ -436,7 +458,7 @@ footer{background:var(--white);border-top:1px solid #000}
       <button type="button" data-lang="es" lang="es">ES</button>
       <button type="button" data-lang="de" lang="de">DE</button>
       <button type="button" data-lang="fr" lang="fr">FR</button>
-      <button type="button" data-lang="lt" lang="lt">LT</button>
+      <a data-lang="lt" lang="lt" hreflang="lt" href="/lt/">LT</a>
     </div>
   </div>
 </header>
@@ -829,14 +851,14 @@ const TITLES = {
   es: "Tomas Lebedevas — autor de The Reserve, entrenador en Vilna",
   de: "Tomas Lebedevas — Autor von The Reserve, Trainer in Vilnius",
   fr: "Tomas Lebedevas — auteur de The Reserve, coach à Vilnius",
-  lt: "Tomas Lebedevas — knygos „The Reserve“ autorius, treneris Vilniuje"
+  lt: "Tomas Lebedevas — asmeninis treneris Vilniuje, „The Reserve“ autorius"
 };
 
 const DESC = {
   es: "Tomas Lebedevas — autor de The Reserve, un libro sobre fisiología del ejercicio y longevidad, ya disponible en Amazon. Entrenamiento personal en Vilna y en línea, el laboratorio de investigación TrainScience y música trance como Tedey Thomson.",
   de: "Tomas Lebedevas — Autor von The Reserve, einem Buch über Trainingsphysiologie und Langlebigkeit, jetzt bei Amazon. Personal Training in Vilnius und online, das Forschungslabor TrainScience und Trance-Musik als Tedey Thomson.",
   fr: "Tomas Lebedevas — auteur de The Reserve, un livre sur la physiologie de l'exercice et la longévité, disponible sur Amazon. Coaching à Vilnius et en ligne, le laboratoire de recherche TrainScience et de la musique trance sous le nom de Tedey Thomson.",
-  lt: "Tomas Lebedevas — knygos „The Reserve“ apie fizinio krūvio fiziologiją ir ilgaamžiškumą autorius, knyga jau parduodama „Amazon“. Asmeninės treniruotės Vilniuje ir nuotoliu, „TrainScience“ tyrimų laboratorija ir trance muzika kaip Tedey Thomson."
+  lt: "Tomas Lebedevas — asmeninis treneris Vilniuje ir nuotoliu: jėgos ir ištvermės planas, testai, kūno sudėties matavimas. Knygos „The Reserve“ apie treniruotes ir ilgaamžiškumą autorius."
 };
 
 // English is written in the HTML itself, so search engines and visitors without
@@ -850,8 +872,6 @@ document.querySelectorAll("[data-i18n]").forEach(function(el){
 DESC.en = document.getElementById("meta-desc").getAttribute("content");
 TITLES.en = document.title;
 
-const SUPPORTED = Object.keys(I18N);
-
 function setLang(lang){
   if (!I18N[lang]) lang = "en";
   const dict = I18N[lang];
@@ -863,7 +883,7 @@ function setLang(lang){
   const meta = document.getElementById("meta-desc");
   if (meta && DESC[lang]) meta.setAttribute("content", DESC[lang]);
   if (TITLES[lang]) document.title = TITLES[lang];
-  document.querySelectorAll(".langs button").forEach(function(b){
+  document.querySelectorAll(".langs > *").forEach(function(b){
     b.setAttribute("aria-current", String(b.dataset.lang === lang));
   });
   // The voice-over is recorded in English only, so the button shows only there.
@@ -891,23 +911,14 @@ function setLang(lang){
   audio.addEventListener("ended", function(){ audio.currentTime = 0; time.textContent = full; });
 })();
 
-function initialLang(){
-  try {
-    const saved = localStorage.getItem("lang");
-    if (saved && I18N[saved]) return saved;
-  } catch (e) {}
-  const prefs = navigator.languages || [navigator.language || "en"];
-  for (const pref of prefs) {
-    const code = String(pref).slice(0, 2).toLowerCase();
-    if (SUPPORTED.indexOf(code) !== -1) return code;
-  }
-  return "en";
-}
-
 document.querySelectorAll(".langs button").forEach(function(b){
   b.addEventListener("click", function(){ setLang(b.dataset.lang); });
 });
-setLang(initialLang());
+document.querySelector(".langs a").addEventListener("click", function(){
+  try { localStorage.setItem("lang", "lt"); } catch (e) {}
+});
+setLang(initialLang);
+if (/[?&]lang=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
 
 // Mark the section in view in the top navigation.
 (function(){

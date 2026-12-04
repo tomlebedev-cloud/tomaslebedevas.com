@@ -1,12 +1,15 @@
 # tomaslebedevas.com
 
-Asmeninis puslapis — vienas statinis HTML failas, be framework'ų, be build žingsnio, be npm.
+Asmeninis puslapis — statinis HTML, be framework'ų ir be npm. Vienintelis generuojamas failas yra `lt/index.html`
+(žr. „Kalbos“).
 
 ## Failai
 
 | Failas | Paskirtis |
 |---|---|
 | `index.html` | Visas puslapis: turinys, CSS ir 5 kalbų vertimai viename faile |
+| `lt/index.html` | Lietuviškas puslapis adresu `/lt/`. **Generuojamas, ranka netaisyti** |
+| `tools/build-lt.mjs` | Sugeneruoja `lt/index.html` iš `index.html` (Node, be priklausomybių) |
 | `404.html` | Klaidos puslapis neegzistuojančiam adresui (GitHub Pages jį naudoja automatiškai; keliai absoliutūs, `noindex`) |
 | `img/tomas-lebedevas.jpg` | Portretas, originalas (745×951, 122 KB) — šaltinis, puslapyje nenaudojamas |
 | `img/tomas-lebedevas-portrait-480.jpg` | Portretas 4:5 (480×600) pirmam ekranui |
@@ -16,7 +19,7 @@ Asmeninis puslapis — vienas statinis HTML failas, be framework'ų, be build ž
 | `img/og-image.jpg` | Senoji (mėlyna) peržiūra, nebenaudojama |
 | `audio/tomas-lebedevas-intro.mp3` | Įgarsintas prisistatymas (Epidemic Sound, balsas Edward, 1:10, 128 kbps mono, 1,1 MB). Mygtukas „Listen" rodomas tik EN versijoje |
 | `robots.txt` | Leidžia indeksuoti, nurodo sitemap |
-| `sitemap.xml` | Vienas įrašas — pagrindinis puslapis |
+| `sitemap.xml` | Du įrašai — `/` ir `/lt/`, susieti `hreflang` |
 
 ## Turinys ir dizainas
 
@@ -45,8 +48,20 @@ Senasis mėlynas dizainas — git istorijoje iki commit'o `dca3f6a`.
 
 ## Kalbos
 
-EN · ES · DE · FR · LT (LT grąžinta 2026-10-01; naudojamas terminas „asmeninis treneris"). Kalba parenkama iš `localStorage`, jei nėra — iš naršyklės
-kalbos, jei ir tos nėra — EN.
+EN · ES · DE · FR · LT (LT grąžinta 2026-10-01; naudojamas terminas „asmeninis treneris"). Kalba parenkama iš
+`?lang=`, jei nėra — iš `localStorage`, jei nėra — iš naršyklės kalbos, jei ir tos nėra — EN.
+
+Nuo 2026-12-05 lietuviška versija turi savo adresą **`/lt/`**, kad ją rastų lietuviška paieška. Kas pagrindiniame
+puslapyje gauna LT, nukreipiamas ten. ES/DE/FR tebėra tame pačiame adrese ir keičiamos JS.
+
+**Po kiekvieno `index.html` pakeitimo** (teksto, CSS, nuorodų) prieš commit'ą:
+
+```bash
+node tools/build-lt.mjs
+```
+
+Lietuviški tekstai taisomi `index.html` faile (`I18N.lt`, `TITLES.lt`, `DESC.lt`), ne `lt/index.html`.
+Jei pasikeitė tai, ko skriptas nebeatpažįsta, jis sustoja su klaida. `--check` tik patikrina, ar failas naujas.
 
 **EN tekstas yra pačiame HTML'e**, kad paieškos robotai ir lankytojai be JavaScript
 matytų turinį. JS jį perskaito įsikrovus (`I18N.en` sukuriamas iš `[data-i18n]`
