@@ -204,6 +204,7 @@ h1{
 .btn-primary{background:var(--blue-600);border-color:var(--blue-600);color:#fff}
 .btn-primary:hover{background:#fff;color:#000;border-color:#000}
 .btn-sm{padding:10px 14px;font-size:14px;border-radius:0}
+.btn-icon{padding:14px 15px}
 .listen[hidden]{display:none}
 .listen .i-pause{display:none}
 .listen.playing .i-play{display:none}
@@ -474,15 +475,18 @@ footer{background:var(--white);border-top:1px solid #000}
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
           <span data-i18n="place">Vilnius, Lithuania</span>
         </p>
-        <p class="lede" data-i18n="lede">I wrote The Reserve, a book on how training builds the reserve that keeps people strong and independent as they age; it is out now on Amazon. I coach hybrid athletes and adults who want the same, in person in Vilnius and online. Alongside that: travel and wildlife photography, solo motorcycle journeys, and notes from my own training. I also run TrainScience, a research-led training lab, and make trance music as Tedey Thomson.</p>
+        <p class="lede" data-i18n="lede">I wrote The Reserve, a book on how training builds the reserve that keeps people strong and independent as they age. I coach hybrid athletes and adults who want the same, in person in Vilnius and online.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="#contact">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm1 2.3V17h16V7.3l-8 5.4-8-5.4zM5.8 7L12 11.2 18.2 7H5.8z"/></svg>
-            <span data-i18n="contact.h">Contact</span>
+          <a class="btn btn-primary" href="#book">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h11a2 2 0 012 2v16a2 2 0 01-2 2H6a3 3 0 01-3-3V5a3 3 0 013-3zm0 2a1 1 0 00-1 1v11.2A3 3 0 016 16h11V4H6zm0 14a1 1 0 000 2h11v-2H6z"/></svg>
+            <span data-i18n="hero.book">The book</span>
           </a>
-          <a class="btn" href="https://www.linkedin.com/in/tomas-lebedevas" target="_blank" rel="noopener">
+          <a class="btn" href="#trainer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M9 1h6v2H9zM12 4a9 9 0 110 18 9 9 0 010-18zm0 2a7 7 0 100 14 7 7 0 000-14zm-1 2h2v6h-2zm6.6-3.4L19 3.2 20.8 5l-1.4 1.4z"/></svg>
+            <span data-i18n="hero.train">Training</span>
+          </a>
+          <a class="btn btn-icon" href="https://www.linkedin.com/in/tomas-lebedevas" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 112.5 6 2.5 2.5 0 014.98 3.5zM3 8.98h4V21H3zM9.5 8.98h3.83v1.64h.05a4.2 4.2 0 013.78-2.08c4.04 0 4.79 2.66 4.79 6.12V21h-4v-5.5c0-1.31-.02-3-1.83-3s-2.12 1.43-2.12 2.9V21h-4z"/></svg>
-            <span>LinkedIn</span>
           </a>
           <button type="button" class="btn listen" aria-pressed="false" hidden>
             <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.1v13.8a1 1 0 001.5.9l11-6.9a1 1 0 000-1.7l-11-6.9A1 1 0 008 5.1z"/></svg>
@@ -696,7 +700,9 @@ const I18N = {
     skip: "Saltar al contenido",
     role: "Autor · Entrenador personal · Fotógrafo",
     place: "Vilna, Lituania",
-    lede: "Escribí The Reserve, un libro sobre cómo el entrenamiento construye la reserva que mantiene a las personas fuertes e independientes al envejecer; ya está en Amazon. Entreno a atletas híbridos y a adultos que buscan lo mismo, presencialmente en Vilna y en línea. Además: fotografía de viajes y fauna, viajes en moto en solitario y notas de mi propio entrenamiento. También dirijo TrainScience, un laboratorio de entrenamiento basado en la investigación, y hago música trance como Tedey Thomson.",
+    lede: "Escribí The Reserve, un libro sobre cómo el entrenamiento construye la reserva que mantiene a las personas fuertes e independientes al envejecer. Entreno a atletas híbridos y a adultos que buscan lo mismo, presencialmente en Vilna y en línea.",
+    "hero.book": "El libro",
+    "hero.train": "Entrenamiento",
     "about.h": "Sobre mí",
     "edu.h": "Formación",
     "edu.msc": "Máster en Física Ambiental y Química",
@@ -735,7 +741,9 @@ const I18N = {
     skip: "Zum Inhalt springen",
     role: "Autor · Personal Trainer · Fotograf",
     place: "Vilnius, Litauen",
-    lede: "Ich habe The Reserve geschrieben, ein Buch darüber, wie Training die Reserve aufbaut, die Menschen im Alter stark und selbstständig hält; es ist jetzt bei Amazon erhältlich. Ich trainiere Hybridsportler und Erwachsene, die genau das wollen – in Vilnius vor Ort und online. Daneben: Reise- und Wildtierfotografie, Motorradreisen allein und Notizen aus meinem eigenen Training. Außerdem betreibe ich TrainScience, ein forschungsbasiertes Trainingslabor, und mache Trance-Musik als Tedey Thomson.",
+    lede: "Ich habe The Reserve geschrieben, ein Buch darüber, wie Training die Reserve aufbaut, die Menschen im Alter stark und selbstständig hält. Ich trainiere Hybridsportler und Erwachsene, die genau das wollen – in Vilnius vor Ort und online.",
+    "hero.book": "Das Buch",
+    "hero.train": "Training",
     "about.h": "Über mich",
     "edu.h": "Ausbildung",
     "edu.msc": "M.Sc. Umwelt- und Chemiephysik",
@@ -774,7 +782,9 @@ const I18N = {
     skip: "Aller au contenu",
     role: "Auteur · Coach sportif · Photographe",
     place: "Vilnius, Lituanie",
-    lede: "J'ai écrit The Reserve, un livre sur la manière dont l'entraînement construit la réserve qui garde les gens forts et autonomes en vieillissant ; il est disponible sur Amazon. J'entraîne des athlètes hybrides et des adultes qui visent la même chose, en présentiel à Vilnius et en ligne. À côté de cela : photographie de voyage et animalière, voyages à moto en solitaire et notes de mon propre entraînement. Je dirige aussi TrainScience, un laboratoire d'entraînement fondé sur la recherche, et je fais de la musique trance sous le nom de Tedey Thomson.",
+    lede: "J'ai écrit The Reserve, un livre sur la manière dont l'entraînement construit la réserve qui garde les gens forts et autonomes en vieillissant. J'entraîne des athlètes hybrides et des adultes qui visent la même chose, en présentiel à Vilnius et en ligne.",
+    "hero.book": "Le livre",
+    "hero.train": "Entraînement",
     "about.h": "À propos",
     "edu.h": "Formation",
     "edu.msc": "Master, physique de l'environnement et chimique",
@@ -812,7 +822,9 @@ const I18N = {
     skip: "Pereiti prie turinio",
     role: "Autorius · Asmeninis treneris · Fotografas",
     place: "Vilnius, Lietuva",
-    lede: "Parašiau knygą „The Reserve“ apie tai, kaip treniruotės kuria atsargą, padedančią išlikti stipriems ir savarankiškiems senstant; ji jau parduodama „Amazon“. Treniruoju hibridinius sportininkus ir suaugusiuosius, norinčius to paties, gyvai Vilniuje ir nuotoliu. Be to: kelionių ir laukinės gamtos fotografija, pavienės kelionės motociklu ir užrašai iš savo treniruočių. Taip pat vadovauju „TrainScience“, moksliniais tyrimais grįstai treniruočių laboratorijai, ir kuriu trance muziką kaip Tedey Thomson.",
+    lede: "Parašiau knygą „The Reserve“ apie tai, kaip treniruotės kuria atsargą, padedančią išlikti stipriems ir savarankiškiems senstant. Treniruoju hibridinius sportininkus ir suaugusiuosius, norinčius to paties, gyvai Vilniuje ir nuotoliu.",
+    "hero.book": "Knyga",
+    "hero.train": "Treniruotės",
     "about.h": "Apie mane",
     "edu.h": "Išsilavinimas",
     "edu.msc": "Magistras, aplinkos ir cheminė fizika",
