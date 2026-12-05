@@ -16,6 +16,7 @@ Asmeninis puslapis — statinis HTML, be framework'ų ir be npm. Vienintelis gen
 | `img/tomas-lebedevas-portrait-745.jpg` | Tas pats originalas, perkoduotas JPEG q84 (73 KB) — 2x versija `srcset` |
 | `img/tomas-lebedevas-800.jpg` | Kvadratinis portretas (atsarginis) |
 | `img/og-image.png` | Nuorodos peržiūra dalinantis (`og:image`, 1200×630) — Editorial stilius: vardas, projektai, spalvotas portretas. Sugeneruota iš HTML per Chrome headless (2026-10-01) |
+| `img/photo/*-400.jpg`, `*-700.jpg` | 4 kadrai fotografijos kortelei (zebras, Marakešas, begemotas, uostas), nukopijuoti iš tomaslebedevas.photography šaltinio (`photos/thumb-sm` ir `photos/thumb`) |
 | `img/og-image.jpg` | Senoji (mėlyna) peržiūra, nebenaudojama |
 | `audio/tomas-lebedevas-intro.mp3` | Įgarsintas prisistatymas (Epidemic Sound, balsas Edward, 1:10, 128 kbps mono, 1,1 MB). Mygtukas „Listen" rodomas tik EN versijoje |
 | `robots.txt` | Leidžia indeksuoti, nurodo sitemap |
@@ -23,9 +24,11 @@ Asmeninis puslapis — statinis HTML, be framework'ų ir be npm. Vienintelis gen
 
 ## Turinys ir dizainas
 
-Skiltys: pirmas ekranas su portretu, „Apie" (viena pastraipa), knyga *The Reserve*,
-šešios kortelės 2×3 (fotografija, Exploring, Training Lab, asmeninis treneris,
-TrainScience, Tedey Thomson) ir kontaktai juodoje juostoje. Šachmatai paminėti „Apie" pastraipoje, atskiros kortelės nėra.
+Skiltys (nuo 2026-12-05): pirmas ekranas su portretu, dviejų sakinių įžanga ir mygtukais „Knyga“ bei
+„Treniruotės“; knyga *The Reserve*; **asmeninis treneris** atskiroje pilkoje juostoje (`.section.trainer`);
+fotografija per visą plotį su 4 nuotraukomis (`.photo-strip`); keturios kortelės 2×2 (Exploring,
+Thomson Athletics, TrainScience, Tedey Thomson); „Apie“ ir kontaktai juodoje juostoje.
+Knyga ir treneris eina pirmi, nes tai, ko dažniausiai ieško lankytojai. Šachmatai paminėti „Apie" pastraipoje, atskiros kortelės nėra.
 „Apie" parašyta trečiuoju asmeniu. Reitingas 2030 yra **chess.com blitz** (FIDE profilis
 12813370 rodo tik neaktyvų blitz 1823), todėl tekste platforma įvardyta. „Top 2 %" yra
 atsargus skaičius: viešai cituojama, kad chess.com blitz 2000 ≈ top 1 %, bet pirminio
@@ -37,9 +40,10 @@ linijos vietoj kortelių rėmelių, kvadratiniai mygtukai, serifinės antraštė
 tekstai (Source Serif 4), pagalbinis tekstas Inter. Vienintelis spalvos akcentas — kobalto
 mėlyna `--accent: #1F4FD8` (ta pati kaip ant knygos viršelio): skyrių numeriai, nuorodos,
 eyebrow, aktyvus meniu punktas; juodame fone šviesesnė `--accent-light: #7C98F2`.
-Spalvoti lieka tik portretas (su juodu poslinkio bloku) ir knygos viršelis.
+Spalvoti lieka portretas (su juodu poslinkio bloku), knygos viršelis ir nuotraukos fotografijos kortelėje.
 Iki 1120 px pločio meniu yra antra, pirštu slenkama eilutė po kalbomis; slinkus žemyn lieka tik ji
-(`.topbar{top:-64px}`). Nuoroda į trenerio kortelę (`.nav-m`) rodoma tik ten, kompiuterio meniu jai nėra vietos.
+(`.topbar{top:-64px}`). Meniu nuoroda į trenerio skiltį vadinasi trumpai „Training“ / „Treniruotės“
+(raktas `hero.train`), kad kompiuterio meniu tilptų į vieną eilutę visomis kalbomis.
 Telefone pirkimo mygtukai yra virš knygos aprašymo (CSS `order`).
 Senieji kintamųjų vardai (`--sky-*`, `--sand-*`, `--blue-*`, `--navy`) palikti, bet jų
 reikšmės dabar pilkos/juodos. Skyrių numeriai (01–09) generuojami CSS skaitikliu, todėl

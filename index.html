@@ -135,7 +135,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
   border-bottom:1px solid #000;
 }
 .topbar .wrap{display:flex;align-items:center;gap:24px;height:64px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--navy);font-weight:600;font-size:15.5px;letter-spacing:-.005em}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--navy);font-weight:600;font-size:15.5px;letter-spacing:-.005em;white-space:nowrap}
 .mono{
   width:34px;height:34px;border-radius:6px;flex:none;
   background:#000;
@@ -143,11 +143,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
   font-size:12.5px;font-weight:700;letter-spacing:.05em;
 }
 .nav{display:flex;gap:2px;margin-left:auto}
-.nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;padding:8px 11px;border-radius:8px;transition:color .15s,background .15s}
+.nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;padding:8px 11px;white-space:nowrap;border-radius:8px;transition:color .15s,background .15s}
 .skip{position:absolute;left:12px;top:-60px;z-index:50;background:#000;color:#fff;padding:10px 16px;font-weight:600;font-size:14px;text-decoration:none}
 .skip:focus{top:12px}
 .nav a[aria-current="true"]{color:#000;box-shadow:inset 0 -2px 0 var(--accent);border-radius:0}
-.nav .nav-m{display:none}
 .nav a:hover{color:var(--accent);background:none;text-decoration:underline;text-underline-offset:6px}
 .langs{display:flex;gap:2px;padding:3px;background:var(--sky-50);border:1px solid var(--rule);border-radius:10px}
 .langs>*{
@@ -245,7 +244,7 @@ h2::before{
   display:block;margin-bottom:18px;padding-top:14px;border-top:1px solid #000;
   font:600 12px/1 var(--sans);letter-spacing:.16em;color:var(--accent);
 }
-#about h2,#book h2,.card h2,#contact h2{counter-increment:sec}
+#about h2,#book h2,#trainer h2,.card h2,#contact h2{counter-increment:sec}
 h2::before{content:counter(sec,decimal-leading-zero)}
 
 /* about */
@@ -280,6 +279,21 @@ h2::before{content:counter(sec,decimal-leading-zero)}
 .book p{margin:0;font-family:var(--serif);font-size:18.5px;line-height:1.7;color:var(--ink)}
 .book-cta{margin-top:24px}
 
+/* trainer */
+.section.trainer{position:relative;overflow:hidden;background:var(--sky-50)}
+.trainer::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(#D0D0D0 1px,transparent 1px);
+  background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 45%,#000 100%);
+  mask-image:linear-gradient(90deg,transparent 45%,#000 100%);
+}
+.trainer .wrap{position:relative}
+.trainer .stat{margin:0 0 22px}
+.trainer-lead{font-family:var(--serif);font-size:20px;line-height:1.7;color:var(--ink);margin:0 0 24px;max-width:40em}
+.trainer .pills{margin:0 0 32px}
+.trainer .pills li{background:var(--white)}
+
 /* interest cards */
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .card{
@@ -299,6 +313,11 @@ h2::before{content:counter(sec,decimal-leading-zero)}
 .card h2::before{margin-bottom:12px;padding-top:0;border-top:0}
 .card p{margin:0;color:var(--muted);font-size:16px;line-height:1.7}
 .card .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.card-wide{grid-column:1/-1}
+.card-wide p{max-width:52em}
+.photo-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:8px 0 2px}
+.photo-strip img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--sky-100);transition:opacity .15s}
+.photo-strip:hover img{opacity:.9}
 #sport .links{margin-top:0}
 .stat{display:flex;align-items:baseline;gap:10px}
 .stat b{font-size:40px;font-weight:700;letter-spacing:-.02em;color:var(--navy);line-height:1}
@@ -353,7 +372,6 @@ footer{background:var(--white);border-top:1px solid #000}
   }
   .nav::-webkit-scrollbar{display:none}
   .nav a{flex:none;display:flex;align-items:center;height:44px;padding:0 11px;white-space:nowrap}
-  .nav .nav-m{display:flex}
   .nav a:focus-visible{outline-offset:-3px}
 }
 @media (max-width:980px){
@@ -370,8 +388,9 @@ footer{background:var(--white);border-top:1px solid #000}
   .wrap{padding:0 20px}
   .section{padding:68px 0}
   .contact{padding:72px 0}
-  .lede,.about-text{font-size:17.5px}
+  .lede,.about-text,.trainer-lead{font-size:17.5px}
   .cards{grid-template-columns:1fr}
+  .photo-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .nav{width:calc(100% + 40px);margin:0 -20px;padding:0 9px}
   .book{grid-template-columns:1fr;gap:28px;padding:0 0 36px}
   .book > div{display:flex;flex-direction:column}
@@ -382,6 +401,11 @@ footer{background:var(--white);border-top:1px solid #000}
   .cover{width:150px}
   .book h3{font-size:32px}
   .portrait-tag{right:-28px;padding:10px 14px 10px 10px}
+}
+@media (max-width:480px){
+  /* Two main buttons and the LinkedIn icon share one row on phones. */
+  .hero .actions{gap:8px}
+  .hero .actions .btn{padding:13px 14px;gap:7px}
 }
 @media (max-width:420px){
   .brand .name{display:none}
@@ -397,7 +421,8 @@ footer{background:var(--white);border-top:1px solid #000}
 @media print{
   @page{margin:14mm 16mm}
   body{font-size:11pt;line-height:1.5;color:#000}
-  .topbar,.skip,.langs,.listen,.portrait-tag,.hero::before,.contact::before,.btn svg,.icon{display:none!important}
+  .topbar,.skip,.langs,.listen,.portrait-tag,.hero::before,.contact::before,.trainer::before,.photo-strip,.btn svg,.icon{display:none!important}
+  .section.trainer{background:none}
   .wrap{padding:0}
   .hero .wrap{grid-template-columns:minmax(0,1fr) 130px;gap:28px;align-items:start;padding:0 0 12px}
   .portrait-wrap{order:0;width:130px;justify-self:end}
@@ -446,12 +471,12 @@ footer{background:var(--white);border-top:1px solid #000}
   <div class="wrap">
     <a class="brand" href="#top"><span class="mono" aria-hidden="true">TL</span><span class="name">Tomas Lebedevas</span></a>
     <nav class="nav" aria-label="Sections">
-      <a href="#about" data-i18n="about.h">About</a>
       <a href="#book" data-i18n="book.h">Book</a>
+      <a href="#trainer" data-i18n="hero.train">Training</a>
       <a href="#photography" data-i18n="photo.h">Photography</a>
       <a href="#exploring" data-i18n="explore.h">Exploring</a>
-      <a class="nav-m" href="#trainer" data-i18n="trainer.h">Personal trainer</a>
       <a href="#trainscience">TrainScience</a>
+      <a href="#about" data-i18n="about.h">About</a>
       <a href="#contact" data-i18n="contact.h">Contact</a>
     </nav>
     <div class="langs" role="group" aria-label="Language">
@@ -512,21 +537,6 @@ footer{background:var(--white);border-top:1px solid #000}
     </div>
   </section>
 
-  <section class="section" id="about">
-    <div class="wrap split">
-      <h2 data-i18n="about.h">About</h2>
-      <div>
-        <p class="about-text" data-i18n="about.lead">Tomas Lebedevas studied physics at Vilnius University, earning a bachelor's in computational physics and then a master's in environmental and chemical physics. For over a decade he has worked in medical technology, looking after the information systems that hospitals and laboratories depend on. He is also a keen chess player, rated 2030 in blitz on Chess.com, which places him in the top 2% of players on the site.</p>
-        <h3 class="edu-h" data-i18n="edu.h">Education</h3>
-        <ul class="edu">
-          <li><span class="edu-y">2013</span><div><b data-i18n="edu.msc">MSc, Environmental and Chemical Physics</b><span data-i18n="edu.uni">Vilnius University</span></div></li>
-          <li><span class="edu-y">2011</span><div><b data-i18n="edu.bsc">BSc, Computational Physics</b><span data-i18n="edu.uni">Vilnius University</span></div></li>
-          <li><span class="edu-y">edX</span><div><b>Introduction to Solid-State Chemistry</b><span data-i18n="edu.mitx">MITx 3.091 · online course</span></div></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <section class="section alt" id="book">
     <div class="wrap">
       <h2 data-i18n="book.h">Book</h2>
@@ -560,13 +570,43 @@ footer{background:var(--white);border-top:1px solid #000}
     </div>
   </section>
 
+  <section class="section trainer" id="trainer">
+    <div class="wrap split">
+      <h2 data-i18n="trainer.h">Personal trainer</h2>
+      <div>
+        <div class="stat"><b>B</b><span data-i18n="trainer.licence">certified personal trainer · Aeromix, 2022</span></div>
+        <p class="trainer-lead" data-i18n="trainer.lead">I coach hybrid athletes and adults who want to stay strong, fit and independent as they age. We start with a conversation, a few simple tests and a body composition measurement. Then I write a plan that combines strength and endurance and adjust it as you progress, with regular check-ins when we work online.</p>
+        <ul class="pills">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span data-i18n="trainer.inperson">In person, Vilnius</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 011 1v11a1 1 0 01-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 01-1-1V5a1 1 0 011-1zm1 2v9h16V6H4z"/></svg><span data-i18n="trainer.online">Online</span></li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:tomas.lebedevas@icloud.com?subject=Personal%20training">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm1 2.3V17h16V7.3l-8 5.4-8-5.4zM5.8 7L12 11.2 18.2 7H5.8z"/></svg>
+            <span data-i18n="trainer.cta">Ask about training</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap cards">
 
-      <article class="card" id="photography">
+      <article class="card card-wide" id="photography">
         <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M9 4L7.5 6H5a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-2.5L15 4H9zm3 3.5a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"/></svg></div>
         <h2 data-i18n="photo.h">Photography</h2>
         <p data-i18n="photo.lead">Travel, wildlife and street photography, gathered over some fifteen years on the road. Zebras and hippos in Tanzania, the alleys and desert of Morocco, harbours and markets in Italy, the United States and beyond. A selection of 42 photographs, grouped by place.</p>
+        <a class="photo-strip" href="https://tomaslebedevas.photography/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="img/photo/zebra-400.jpg" srcset="img/photo/zebra-400.jpg 400w, img/photo/zebra-700.jpg 700w"
+               sizes="(max-width: 660px) 45vw, 280px" width="700" height="560" alt="" loading="lazy" decoding="async">
+          <img src="img/photo/marrakech-400.jpg" srcset="img/photo/marrakech-400.jpg 400w, img/photo/marrakech-700.jpg 700w"
+               sizes="(max-width: 660px) 45vw, 280px" width="700" height="467" alt="" loading="lazy" decoding="async">
+          <img src="img/photo/hippo-400.jpg" srcset="img/photo/hippo-400.jpg 400w, img/photo/hippo-700.jpg 700w"
+               sizes="(max-width: 660px) 45vw, 280px" width="700" height="467" alt="" loading="lazy" decoding="async">
+          <img src="img/photo/harbour-400.jpg" srcset="img/photo/harbour-400.jpg 400w, img/photo/harbour-700.jpg 700w"
+               sizes="(max-width: 660px) 45vw, 280px" width="700" height="467" alt="" loading="lazy" decoding="async">
+        </a>
         <div class="links">
           <a class="btn btn-sm btn-primary" href="https://tomaslebedevas.photography/" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
@@ -612,22 +652,6 @@ footer{background:var(--white);border-top:1px solid #000}
         </div>
       </article>
 
-      <article class="card" id="trainer">
-        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M9 1h6v2H9zM12 4a9 9 0 110 18 9 9 0 010-18zm0 2a7 7 0 100 14 7 7 0 000-14zm-1 2h2v6h-2zm6.6-3.4L19 3.2 20.8 5l-1.4 1.4z"/></svg></div>
-        <h2 data-i18n="trainer.h">Personal trainer</h2>
-        <div class="stat"><b>B</b><span data-i18n="trainer.licence">certified personal trainer · Aeromix, 2022</span></div>
-        <p data-i18n="trainer.lead">I coach hybrid athletes and adults who want to stay strong, fit and independent as they age. We start with a conversation, a few simple tests and a body composition measurement. Then I write a plan that combines strength and endurance and adjust it as you progress, with regular check-ins when we work online.</p>
-        <ul class="pills">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span data-i18n="trainer.inperson">In person, Vilnius</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 011 1v11a1 1 0 01-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 01-1-1V5a1 1 0 011-1zm1 2v9h16V6H4z"/></svg><span data-i18n="trainer.online">Online</span></li>
-        </ul>
-        <div class="links">
-          <a class="btn btn-sm btn-primary" href="mailto:tomas.lebedevas@icloud.com?subject=Personal%20training">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm1 2.3V17h16V7.3l-8 5.4-8-5.4zM5.8 7L12 11.2 18.2 7H5.8z"/></svg>
-            <span data-i18n="trainer.cta">Ask about training</span>
-          </a>
-        </div>
-      </article>
 
       <article class="card" id="trainscience">
         <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v2h-1v5.3l5.6 9.4A2 2 0 0117.9 22H6.1a2 2 0 01-1.7-3.3L10 9.3V4H9V2zm3 8.5L8.6 16h6.8L12 10.5z"/></svg></div>
@@ -656,6 +680,21 @@ footer{background:var(--white);border-top:1px solid #000}
         </div>
       </article>
 
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap split">
+      <h2 data-i18n="about.h">About</h2>
+      <div>
+        <p class="about-text" data-i18n="about.lead">Tomas Lebedevas studied physics at Vilnius University, earning a bachelor's in computational physics and then a master's in environmental and chemical physics. For over a decade he has worked in medical technology, looking after the information systems that hospitals and laboratories depend on. He is also a keen chess player, rated 2030 in blitz on Chess.com, which places him in the top 2% of players on the site.</p>
+        <h3 class="edu-h" data-i18n="edu.h">Education</h3>
+        <ul class="edu">
+          <li><span class="edu-y">2013</span><div><b data-i18n="edu.msc">MSc, Environmental and Chemical Physics</b><span data-i18n="edu.uni">Vilnius University</span></div></li>
+          <li><span class="edu-y">2011</span><div><b data-i18n="edu.bsc">BSc, Computational Physics</b><span data-i18n="edu.uni">Vilnius University</span></div></li>
+          <li><span class="edu-y">edX</span><div><b>Introduction to Solid-State Chemistry</b><span data-i18n="edu.mitx">MITx 3.091 · online course</span></div></li>
+        </ul>
+      </div>
     </div>
   </section>
 
