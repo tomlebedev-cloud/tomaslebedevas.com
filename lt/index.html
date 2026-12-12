@@ -46,7 +46,6 @@
     "https://www.flickr.com/photos/188441274@N06/",
     "https://500px.com/p/TomasLebedevas",
     "https://www.instagram.com/tom.lebedev15/",
-    "https://www.instagram.com/tom.lebedev_sports/",
     "https://www.instagram.com/tom.lebedev_exploring/",
     "https://peaksandmiles.com/",
     "https://trainscience.com/",
@@ -356,7 +355,7 @@ h2::before{content:counter(sec,decimal-leading-zero)}
 .book-front img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .book-front::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(115deg, rgba(255,255,255,.28) 0%, transparent 42%, rgba(0,0,0,.08) 100%);
+  background:linear-gradient(115deg, rgba(255,255,255,.34) calc(var(--shine-x, 15%) - 18%), transparent calc(var(--shine-x, 15%) + 26%), rgba(0,0,0,.10) 100%);
 }
 .book-back{
   width:220px;height:330px;
@@ -588,6 +587,31 @@ h2::before{content:counter(sec,decimal-leading-zero)}
 .bpm-viz i:nth-child(3n){animation-delay:.22s}
 .bpm-viz i:nth-child(4n){animation-delay:.33s}
 @keyframes trance{from{height:18%}to{height:100%}}
+
+/* 3D card micro-visuals & metrics */
+.card-viz{
+  margin:2px 0 4px;padding:10px 12px;border-radius:10px;
+  background:var(--surface-2);border:1px solid var(--rule);
+  transform:translateZ(16px);
+}
+.card-viz svg{display:block;width:100%;height:34px;overflow:visible}
+.viz-path{
+  fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:260;stroke-dashoffset:0;transition:stroke-dashoffset .8s ease, stroke-width .2s ease;
+}
+.card:hover .viz-path{stroke-width:2.5}
+.viz-dashed{fill:none;stroke:rgba(17,17,17,.22);stroke-width:1.2;stroke-dasharray:4 4}
+.mini-stats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+  margin:2px 0 4px;transform:translateZ(18px);
+}
+.mini-stat{
+  padding:9px 10px;border-radius:9px;background:var(--surface-2);border:1px solid var(--rule);
+  transition:transform .2s ease, border-color .2s ease;
+}
+.card:hover .mini-stat{border-color:rgba(31,79,216,.32)}
+.mini-stat b{display:block;font-family:var(--serif);font-size:19px;line-height:1.1;color:var(--navy)}
+.mini-stat span{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--muted);margin-top:2px}
 
 /* ---------- About & 3D Education ---------- */
 .about-slab{
@@ -853,7 +877,7 @@ footer{background:transparent}
               <div class="book-face book-pages-bottom"></div>
             </div>
           </div>
-          <div class="book-floor-shadow" aria-hidden="true"></div>
+          <div class="book-floor-shadow" id="book-shadow" aria-hidden="true"></div>
           <div class="book-controls" id="book-controls">
             <button type="button" class="active" data-rot="-9,-28" data-ui="v34">3/4</button>
             <button type="button" data-rot="0,0" data-ui="vFront">Front</button>
@@ -973,6 +997,14 @@ footer{background:transparent}
           <h2>Exploring</h2>
           <p>Pavienės kelionės motociklu, filmuojamos pakeliui. Iš Vilniaus per Vidurio Europą, per Alpes ir Pirėnus iki Ispanijos ir Portugalijos, o atgal per Kroatiją ir Vengriją. Trumpi vaizdo įrašai iš kelio „Instagram“.</p>
           <p>Kitos kelionės planuojamos „Peaks &amp; Miles“: maršrutai, atstumai ir geriausi mėnesiai tiems, kurie treniruojasi savo atostogoms. Naujausia kelionė: dešimt dienų Sicilijoje, viena iš jų – ant Etnos.</p>
+          <div class="card-viz" aria-hidden="true">
+            <svg viewBox="0 0 240 34" preserveAspectRatio="none">
+              <line class="viz-dashed" x1="0" y1="30" x2="240" y2="30"/>
+              <path class="viz-path" d="M2 29 L28 24 L54 11 L78 21 L108 6 L138 19 L172 9 L204 22 L238 14"/>
+              <circle cx="108" cy="6" r="3" fill="#1F4FD8"/>
+              <circle cx="172" cy="9" r="2.5" fill="#111"/>
+            </svg>
+          </div>
           <div class="links">
             <a class="btn btn-sm btn-primary" href="https://peaksandmiles.com/" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
@@ -993,14 +1025,15 @@ footer{background:transparent}
           <h2>Thomson Athletics</h2>
           <p class="tag" style="font-style:italic">Siekis elitinio bendro fizinio pasirengimo: pasiekimai, dabartinės treniruotės, ateities tikslai.</p>
           <p>Užrašai iš mano paties treniruočių: jėga ir ištvermė sporto salėje, kelyje, dviračiu ir baidare. Maratonai Drezdene, Ibicoje, Vilniuje ir Kaune, geriausias laikas 3:10, ir 72 km treniruotė Tenerifėje. Toliau, 2026 m. gruodį: penki maratonai Tenerifėje, ramiu tempu ir be skausmo, dėl malonumo, o ne dėl laiko. Planuoju ciklą, fiksuoju duomenis ir dalinuosi tuo, kas pasiteisino, ir kodėl.</p>
+          <div class="mini-stats" aria-hidden="true">
+            <div class="mini-stat"><b>3:10</b><span>Marathon PR</span></div>
+            <div class="mini-stat"><b>72 km</b><span>Tenerife run</span></div>
+            <div class="mini-stat"><b>5×42</b><span>Dec 2026</span></div>
+          </div>
           <div class="links">
             <a class="btn btn-sm btn-primary" href="https://thomson-athletics.pages.dev/" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
               <span>Thomson Athletics</span>
-            </a>
-            <a class="btn btn-sm" href="https://www.instagram.com/tom.lebedev_sports/" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.42.4.68.8.9 1.4.17.4.37 1 .42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.05 1.2-.25 1.8-.42 2.2-.22.6-.48 1-.9 1.4-.4.42-.8.68-1.4.9-.4.17-1 .37-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.05-1.8-.25-2.2-.42-.6-.22-1-.48-1.4-.9-.42-.4-.68-.8-.9-1.4-.17-.4-.37-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.05-1.2.25-1.8.42-2.2.22-.6.48-1 .9-1.4.4-.42.8-.68 1.4-.9.4-.17 1-.37 2.2-.42C8.4 2.2 8.8 2.2 12 2.2zm0 3.1A6.7 6.7 0 1018.7 12 6.7 6.7 0 0012 5.3zm0 11a4.3 4.3 0 114.3-4.3 4.3 4.3 0 01-4.3 4.3zm6.9-11.3a1.6 1.6 0 11-1.6-1.6 1.6 1.6 0 011.6 1.6z"/></svg>
-              <span>@tom.lebedev_sports</span>
             </a>
           </div>
         </article>
@@ -1012,6 +1045,14 @@ footer{background:transparent}
           <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v2h-1v5.3l5.6 9.4A2 2 0 0117.9 22H6.1a2 2 0 01-1.7-3.3L10 9.3V4H9V2zm3 8.5L8.6 16h6.8L12 10.5z"/></svg></div>
           <h2>TrainScience</h2>
           <p>Moksliniais tyrimais grįsta treniruočių laboratorija ilgaamžiškumui, jėgai ir ištvermei. Skaitome naujus tyrimus, paverčiame juos protokolais su aiškiu intensyvumu, apimtimi ir progresija, treniruojame žmones individualiai ar mažose grupėse, o testus darome prieš, per ir po. Tyrimų apžvalga seka naujausius straipsnius ir klinikinius tyrimus ir atnaujinama kas tris savaites. Nauja: kvėpavimo pratimų puslapis ir kliento programėlė, kurioje matomas planas, žymimos treniruotės ir gaunamos trenerio žinutės.</p>
+          <div class="card-viz" aria-hidden="true">
+            <svg viewBox="0 0 240 34" preserveAspectRatio="none">
+              <line class="viz-dashed" x1="0" y1="22" x2="240" y2="22"/>
+              <path class="viz-path" d="M2 8 C58 9, 118 11, 178 16 C206 18, 224 20, 238 21"/>
+              <path style="fill:none;stroke:rgba(17,17,17,.35);stroke-width:1.4" d="M2 14 C56 17, 116 22, 168 29 C194 31, 218 32, 238 33"/>
+              <circle cx="178" cy="16" r="3" fill="#1F4FD8"/>
+            </svg>
+          </div>
           <div class="links">
             <a class="btn btn-sm btn-primary" href="https://trainscience.com/lt/" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
@@ -1205,8 +1246,9 @@ footer{background:transparent}
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
       }
 
-      // Floating 3D depth nodes
+      // Floating 3D depth nodes + delicate physics constellation edges
       const focal = 520;
+      const proj = [];
       for (let i = 0; i < pts.length; i++) {
         const p = pts[i];
         p.z -= p.vz;
@@ -1214,20 +1256,38 @@ footer{background:transparent}
         const scale = focal / p.z;
         const sx = w / 2 + (p.x - tx * 130) * scale;
         const sy = h / 2 + (p.y - ty * 85 - scrollRatio * 180) * scale;
-        const rad = Math.max(1.1, 3.0 * scale);
-        ctx.fillStyle = p.accent ? "rgba(31,79,216,0.28)" : "rgba(17,17,17,0.11)";
-        ctx.beginPath(); ctx.arc(sx, sy, rad, 0, Math.PI * 2); ctx.fill();
+        proj.push({ sx: sx, sy: sy, accent: p.accent, r: Math.max(1.1, 3.0 * scale) });
+      }
+      ctx.lineWidth = 0.8;
+      for (let i = 0; i < proj.length; i++) {
+        for (let j = i + 1; j < proj.length; j++) {
+          const dx = proj[i].sx - proj[j].sx, dy = proj[i].sy - proj[j].sy;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < 24000) {
+            const alpha = (1 - d2 / 24000) * 0.09;
+            ctx.strokeStyle = (proj[i].accent || proj[j].accent)
+              ? "rgba(31,79,216," + alpha.toFixed(3) + ")"
+              : "rgba(17,17,17," + (alpha * 0.6).toFixed(3) + ")";
+            ctx.beginPath(); ctx.moveTo(proj[i].sx, proj[i].sy); ctx.lineTo(proj[j].sx, proj[j].sy); ctx.stroke();
+          }
+        }
+      }
+      for (let i = 0; i < proj.length; i++) {
+        ctx.fillStyle = proj[i].accent ? "rgba(31,79,216,0.30)" : "rgba(17,17,17,0.12)";
+        ctx.beginPath(); ctx.arc(proj[i].sx, proj[i].sy, proj[i].r, 0, Math.PI * 2); ctx.fill();
       }
       requestAnimationFrame(draw);
     }
     requestAnimationFrame(draw);
   }
 
-  // 4. 3D Portrait Multi-Plane Tilt
+  // 4. 3D Portrait Multi-Plane Tilt (pointer + subtle touch/scroll parallax)
   const portrait = document.getElementById("portrait-3d");
   if (portrait && !reduced) {
     const sheen = portrait.querySelector(".portrait-sheen");
+    let hovering = false;
     portrait.addEventListener("pointermove", function(e){
+      hovering = true;
       const r = portrait.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width;
       const y = (e.clientY - r.top) / r.height;
@@ -1235,20 +1295,41 @@ footer{background:transparent}
       if (sheen) { sheen.style.setProperty("--mx", (x * 100) + "%"); sheen.style.setProperty("--my", (y * 100) + "%"); }
     });
     portrait.addEventListener("pointerleave", function(){
+      hovering = false;
       portrait.style.transform = "rotateX(0deg) rotateY(0deg)";
     });
+    window.addEventListener("scroll", function(){
+      if (hovering) return;
+      const t = Math.min(1, window.scrollY / 420);
+      portrait.style.transform = "rotateX(" + (t * 6).toFixed(2) + "deg) rotateY(" + (-t * 8).toFixed(2) + "deg)";
+    }, { passive: true });
   }
 
-  // 5. Interactive 360-degree 3D Book
+  // 5. Interactive 360-degree 3D Book (idle breath + live specular light + reactive shadow)
   const scene = document.getElementById("book-scene");
   const book = document.getElementById("book-3d");
+  const bookFront = book ? book.querySelector(".book-front") : null;
+  const bookShadow = document.getElementById("book-shadow");
   const controls = document.getElementById("book-controls");
   const spinBtn = document.getElementById("book-spin");
   if (scene && book && controls) {
-    let rx = -9, ry = -28, dragging = false, sx = 0, sy = 0, vx = 0, vy = 0, autoSpin = false;
-    function renderBook(){ book.style.transform = "rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)"; }
+    let rx = -9, ry = -28, dragging = false, sx = 0, sy = 0, vx = 0, vy = 0, autoSpin = false, touched = false, phase = 0;
+    function renderBook(x, y){
+      const ax = x != null ? x : rx, ay = y != null ? y : ry;
+      book.style.transform = "rotateX(" + ax.toFixed(2) + "deg) rotateY(" + ay.toFixed(2) + "deg)";
+      if (bookFront) {
+        const shine = 50 + Math.sin((ay * Math.PI) / 180) * 45;
+        bookFront.style.setProperty("--shine-x", shine.toFixed(1) + "%");
+      }
+      if (bookShadow) {
+        const rad = (ay * Math.PI) / 180;
+        const scaleX = 0.72 + Math.abs(Math.cos(rad)) * 0.34;
+        const shiftX = Math.sin(rad) * 14;
+        bookShadow.style.transform = "translateX(" + shiftX.toFixed(1) + "px) scaleX(" + scaleX.toFixed(3) + ")";
+      }
+    }
     scene.addEventListener("pointerdown", function(e){
-      dragging = true; autoSpin = false;
+      dragging = true; touched = true; autoSpin = false;
       if (spinBtn) spinBtn.classList.remove("active");
       book.classList.remove("smooth");
       sx = e.clientX; sy = e.clientY; vx = 0; vy = 0;
@@ -1265,12 +1346,13 @@ footer{background:transparent}
     });
     scene.addEventListener("pointerup", function(){ dragging = false; });
     scene.addEventListener("dblclick", function(){
-      autoSpin = false; if (spinBtn) spinBtn.classList.remove("active");
+      touched = true; autoSpin = false; if (spinBtn) spinBtn.classList.remove("active");
       book.classList.add("smooth"); rx = -9; ry = -28; renderBook();
     });
     controls.addEventListener("click", function(e){
       const btn = e.target.closest("button");
       if (!btn) return;
+      touched = true;
       if (btn === spinBtn) {
         autoSpin = !autoSpin;
         spinBtn.classList.toggle("active", autoSpin);
@@ -1285,8 +1367,12 @@ footer{background:transparent}
     });
     if (!reduced) {
       (function tick(){
-        if (autoSpin && !dragging) { ry += 0.45; renderBook(); }
-        else if (!dragging && (Math.abs(vy) > 0.05 || Math.abs(vx) > 0.05)) {
+        if (!touched && !dragging && !autoSpin) {
+          phase += 0.016;
+          renderBook(rx + Math.sin(phase * 0.8) * 2.2, ry + Math.sin(phase) * 6.5);
+        } else if (autoSpin && !dragging) {
+          ry += 0.45; renderBook();
+        } else if (!dragging && (Math.abs(vy) > 0.05 || Math.abs(vx) > 0.05)) {
           ry += vy; rx = Math.max(-55, Math.min(55, rx + vx));
           vy *= 0.92; vx *= 0.92; renderBook();
         }
