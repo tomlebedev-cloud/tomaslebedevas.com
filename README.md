@@ -29,9 +29,10 @@ Skiltys (nuo 2026-12-05): pirmas ekranas su portretu, dviejų sakinių įžanga 
 fotografija per visą plotį su 4 nuotraukomis (`.photo-strip`); keturios kortelės 2×2 (Exploring,
 Thomson Athletics, TrainScience, Tedey Thomson); „Apie“ ir kontaktai juodoje juostoje.
 Knyga ir treneris eina pirmi, nes tai, ko dažniausiai ieško lankytojai. Šachmatai paminėti „Apie" pastraipoje, atskiros kortelės nėra.
-„Apie" parašyta trečiuoju asmeniu. Reitingas 2030 yra **chess.com blitz** (FIDE profilis
+EN „Apie" parašyta trečiuoju asmeniu; LT versija nuo 2026-12-12 — pirmuoju asmeniu,
+kaip ir kiti asmeninio prisistatymo tekstai. Reitingas 2030 yra **chess.com blitz** (FIDE profilis
 12813370 rodo tik neaktyvų blitz 1823), todėl tekste platforma įvardyta. „Top 2 %" yra
-atsargus skaičius: viešai cituojama, kad chess.com blitz 2000 ≈ top 1 %, bet pirminio
+atsargus skaičius (LT tekste jo atsisakyta): viešai cituojama, kad chess.com blitz 2000 ≈ top 1 %, bet pirminio
 chess.com šaltinio nerasta. Tikslų procentilį rodo chess.com profilio statistika.
 IT darbų sąrašas ir sertifikatai 2026-09-11 išimti — juos aprašo CV ir LinkedIn.
 
@@ -65,6 +66,9 @@ node tools/build-lt.mjs
 ```
 
 Lietuviški tekstai taisomi `index.html` faile (`I18N.lt`, `TITLES.lt`, `DESC.lt`), ne `lt/index.html`.
+Interaktyvių elementų tekstai ir šešių rezervo sričių paaiškinimai — `UI3D.lt`.
+Generavimo skriptas juos taip pat įrašo į statinį HTML. Nuotraukų aprašymus ir peržiūros
+valdiklių prieinamumo žymas lokalizuoja `tools/build-lt.mjs`.
 Jei pasikeitė tai, ko skriptas nebeatpažįsta, jis sustoja su klaida. `--check` tik patikrina, ar failas naujas.
 
 **EN tekstas yra pačiame HTML'e**, kad paieškos robotai ir lankytojai be JavaScript

@@ -30,6 +30,9 @@ function cut(start, end) {
 const a = html.indexOf("const I18N = {"), b = html.indexOf("// English is written in the HTML itself");
 const { I18N, TITLES, DESC } = new Function(html.slice(a, b) + "\nreturn { I18N, TITLES, DESC };")();
 const t = I18N.lt, title = TITLES.lt, desc = DESC.lt;
+const uiStart = html.indexOf("const UI3D = {"), uiEnd = html.indexOf("let activeRes =", uiStart);
+if (uiStart < 0 || uiEnd < 0) throw new Error("UI3D translations not found");
+const ui = new Function(html.slice(uiStart, uiEnd) + "\nreturn UI3D.lt;")();
 
 const enTitle = html.match(/<title>([^<]*)<\/title>/)[1];
 const enDesc = html.match(/id="meta-desc" content="([^"]*)"/)[1];
@@ -47,6 +50,14 @@ html = html.replace(/(<(\w+)[^>]*\sdata-i18n="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, 
 });
 if (/data-i18n=/.test(html)) throw new Error("Some data-i18n elements were not translated");
 
+// Interactive controls must also be Lithuanian before JavaScript runs.
+html = html.replace(/(<(\w+)[^>]*\sdata-ui="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, (m, open, tag, key, old, close) => {
+  if (typeof ui[key] !== "string") throw new Error(`UI3D.lt has no "${key}"`);
+  return open + esc(ui[key]) + close;
+});
+swap('<p class="reserve-info" id="reserve-info"></p>',
+     `<p class="reserve-info" id="reserve-info">${ui.reserves[2]}</p>`);
+
 // Head.
 swap('<html lang="en">', '<html lang="lt">\n<!-- Generated from index.html by tools/build-lt.mjs. Do not edit here. -->');
 swap(`<title>${enTitle}</title>`, `<title>${esc(title)}</title>`);
@@ -57,14 +68,42 @@ swap('property="og:locale" content="en_US"', 'property="og:locale" content="lt_L
 swap(`rel="canonical" href="${SITE}"`, `rel="canonical" href="${SITE}lt/"`);
 swap("Tomas Lebedevas: author, trainer and photographer. The Reserve, TrainScience, Tedey Thomson",
      "Tomas Lebedevas: autorius, treneris ir fotografas. The Reserve, TrainScience, Tedey Thomson");
-swap('"jobTitle": ["Author", "Personal trainer"]', '"jobTitle": ["Autorius", "Asmeninis treneris"]');
-html = html.replace(/("jobTitle": [^\n]*\n\s*"description": )"[^"\n]*"/, (m, p) => p + JSON.stringify(desc));
+html = html.replace(/(<script type="application\/ld\+json">\n)([\s\S]*?)(\n<\/script>)/g, (m, open, content, close) => {
+  const data = JSON.parse(content);
+  if (data["@type"] === "Person") {
+    data.jobTitle = ["Knygos autorius", "Asmeninis treneris", "Fotografas"];
+    data.description = desc;
+    data.url = SITE + "lt/";
+    data.alumniOf.name = "Vilniaus universitetas";
+    data.knowsAbout = ["Fizinio krūvio fiziologija", "Ilgalaikis fizinis pajėgumas", "Asmeninės treniruotės", "Medicinos technologijos", "Fotografija", "Trance muzika", "Šachmatai"];
+  } else if (data["@type"] === "Book") {
+    data.description = t["book.lead"];
+  }
+  return open + JSON.stringify(data, null, 2) + close;
+});
 
-// Labels and one course name that are not in I18N.
+// Accessibility labels that are not in I18N.
 swap('aria-label="Sections"', 'aria-label="Skyriai"');
 swap('aria-label="Language"', 'aria-label="Kalba"');
 swap('aria-label="The Reserve on Amazon"', 'aria-label="„The Reserve“ svetainėje „Amazon“"');
 swap("Exercise Physiology for Longevity — book cover", "Exercise Physiology for Longevity — knygos viršelis");
+swap('aria-label="Photo preview"', 'aria-label="Nuotraukos peržiūra"');
+swap('aria-label="Previous photo"', 'aria-label="Ankstesnė nuotrauka"');
+swap('aria-label="Next photo"', 'aria-label="Kita nuotrauka"');
+swap('aria-label="Close photo preview"', 'aria-label="Uždaryti nuotraukos peržiūrą"');
+
+// Photo labels, captions and alternative text share the same localised names.
+for (const [en, lt] of [["Tanzania", "Tanzanija"], ["Marrakech", "Marakešas"], ["Harbour", "Uostas"]]) {
+  swap(`data-caption="${en}"`, `data-caption="${lt}"`, en === "Tanzania" ? 2 : 1);
+  swap(`<span>${en}</span>`, `<span>${lt}</span>`);
+}
+swap("<span>Wildlife</span>", "<span>Laukinė gamta</span>");
+for (const [en, lt] of [
+  ["Zebras in Tanzania", "Zebrai Tanzanijoje"],
+  ["Alleys of Marrakech", "Marakešo skersgatviai"],
+  ["Hippos in Tanzania", "Begemotai Tanzanijoje"],
+  ["Harbour in Italy", "Uostas Italijoje"]
+]) swap(`alt="${en}"`, `alt="${lt}"`);
 
 // Links that have a Lithuanian version.
 swap('class="btn btn-sm btn-primary" href="https://trainscience.com/"', 'class="btn btn-sm btn-primary" href="https://trainscience.com/lt/"');
