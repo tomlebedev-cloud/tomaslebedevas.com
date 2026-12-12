@@ -62,22 +62,25 @@
   "name": "The Reserve: Exercise Physiology for Longevity",
   "author": { "@type": "Person", "name": "Tomas Lebedevas", "url": "https://tomaslebedevas.com/" },
   "inLanguage": "en",
-  "datePublished": "2026-09-17",
+  "isbn": "979-8174986206",
   "numberOfPages": 277,
   "bookFormat": "https://schema.org/Paperback",
-  "isbn": "9798174986206",
   "image": "https://tomaslebedevas.com/img/the-reserve-cover-840.jpg",
   "url": "https://www.amazon.com/dp/B0HKC567Q2",
-  "about": ["Exercise physiology", "Longevity", "Strength training", "Ageing"],
-  "audience": { "@type": "Audience", "audienceType": "Coaches, physiotherapists, exercise physiologists and clinicians" }
+  "sameAs": "https://www.amazon.de/dp/B0HKC567Q2",
+  "description": "Exercise physiology for longevity, written for coaches, physiotherapists and clinicians. Six physiological reserves, their thresholds, and how training builds them."
 }
 </script>
 <style>
 :root{
   color-scheme:light;
   --white:#FFFFFF;
+  --bg:#F7F8FA;
+  --surface:#FFFFFF;
+  --surface-2:#F2F3F6;
   --accent:#1F4FD8;
   --accent-light:#7C98F2;
+  --accent-soft:rgba(31,79,216,.09);
   --sky-50:#F6F6F6;
   --sky-100:#EDEDED;
   --sky-200:#D9D9D9;
@@ -85,54 +88,82 @@
   --blue-600:#000000;
   --blue-700:#000000;
   --navy:#000000;
-  --ink:#1A1A1A;
-  --muted:#666666;
-  --rule:#E4E4E4;
+  --ink:#16171A;
+  --muted:#5E6168;
+  --rule:#E3E5EA;
   --sand-50:#FAFAFA;
   --sand-100:#EDEDED;
   --sand-200:#D9D9D9;
   --sand-300:#CFCFCF;
   --sand-rule:#E4E4E4;
-  --shadow:0 1px 2px rgba(0,0,0,.05), 0 18px 40px -24px rgba(0,0,0,.28);
+  --shadow:0 24px 60px -24px rgba(10,14,26,.20), 0 4px 14px -4px rgba(10,14,26,.07);
   --sans:"Inter","Helvetica Neue","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{counter-reset:sec}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
 body{
-  margin:0;background:var(--white);color:var(--ink);
-  font-family:var(--sans);font-size:17px;line-height:1.65;
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  counter-reset:sec;
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
 }
+#bg-canvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  pointer-events:none;
+}
+.topbar,main,footer{position:relative;z-index:2}
 img{max-width:100%}
 a{color:var(--accent)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
-.contact a:focus-visible{outline-color:#fff}
-.wrap{max-width:1100px;margin:0 auto;padding:0 32px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.contact a:focus-visible,.contact button:focus-visible{outline-color:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
 
 /* ---------- top bar ---------- */
 .topbar{
-  position:sticky;top:0;z-index:30;
-  background:rgba(255,255,255,.92);
-  -webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);
-  border-bottom:1px solid #000;
+  position:sticky;top:0;z-index:40;
+  background:rgba(255,255,255,.86);
+  -webkit-backdrop-filter:saturate(1.5) blur(14px);
+  backdrop-filter:saturate(1.5) blur(14px);
+  border-bottom:1px solid rgba(0,0,0,.14);
+}
+.scroll-bar{
+  position:absolute;left:0;bottom:-1px;height:2px;width:0;
+  background:linear-gradient(90deg,#000 0%, var(--accent) 100%);
+  pointer-events:none;
+  transition:width .08s linear;
 }
 .topbar .wrap{display:flex;align-items:center;gap:24px;height:64px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--navy);font-weight:600;font-size:15.5px;letter-spacing:-.005em;white-space:nowrap}
 .mono{
   width:34px;height:34px;border-radius:6px;flex:none;
-  background:#000;
-  color:#fff;display:grid;place-items:center;
+  background:#000;color:#fff;display:grid;place-items:center;
   font-size:12.5px;font-weight:700;letter-spacing:.05em;
+  box-shadow:3px 3px 0 var(--accent);
+  transition:transform .2s ease, box-shadow .2s ease;
 }
+.brand:hover .mono{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--accent)}
 .nav{display:flex;gap:2px;margin-left:auto}
-.nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;padding:8px 11px;white-space:nowrap;border-radius:8px;transition:color .15s,background .15s}
+.nav a{
+  color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;
+  padding:8px 11px;white-space:nowrap;border-radius:7px;
+  transition:color .15s, background .15s;
+}
 .skip{position:absolute;left:12px;top:-60px;z-index:50;background:#000;color:#fff;padding:10px 16px;font-weight:600;font-size:14px;text-decoration:none}
 .skip:focus{top:12px}
 .nav a[aria-current="true"]{color:#000;box-shadow:inset 0 -2px 0 var(--accent);border-radius:0}
-.nav a:hover{color:var(--accent);background:none;text-decoration:underline;text-underline-offset:6px}
-.langs{display:flex;gap:2px;padding:3px;background:var(--sky-50);border:1px solid var(--rule);border-radius:10px}
+.nav a:hover{color:var(--accent);background:var(--accent-soft)}
+.langs{display:flex;gap:2px;padding:3px;background:var(--surface-2);border:1px solid var(--rule);border-radius:10px}
 .langs>*{
   font:600 11.5px/1 var(--sans);letter-spacing:.06em;
   display:flex;align-items:center;justify-content:center;
@@ -140,210 +171,510 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
   color:var(--muted);cursor:pointer;text-decoration:none;
 }
 .langs>*:hover{color:var(--navy)}
-.langs>*[aria-current="true"]{background:var(--white);color:var(--blue-700);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.langs>*[aria-current="true"]{background:var(--white);color:#000;box-shadow:0 2px 5px rgba(0,0,0,.12)}
 
-/* ---------- hero ---------- */
-.hero{
-  position:relative;overflow:hidden;
-  background:var(--white);
-  border-bottom:0;
-}
-.hero::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:radial-gradient(#D0D0D0 1px,transparent 1px);
-  background-size:22px 22px;
-  -webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 100%);
-  mask-image:linear-gradient(90deg,transparent 35%,#000 100%);
-}
-.hero .wrap{
-  position:relative;display:grid;
-  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
-  gap:72px;align-items:center;padding-top:84px;padding-bottom:104px;
-}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:12px;margin:0 0 20px;
-  font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
-}
-.eyebrow::before{content:"";width:30px;height:2px;border-radius:0;background:var(--blue-600)}
-h1{
-  font-family:var(--serif);
-  font-size:clamp(48px,7vw,92px);line-height:.98;letter-spacing:-.025em;
-  font-weight:600;color:var(--navy);margin:0 0 16px;
-}
-.place{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:15px;margin:0 0 28px}
-.place svg{width:16px;height:16px;fill:var(--blue-600);flex:none}
-.lede{font-family:var(--serif);font-size:21px;line-height:1.6;color:var(--ink);margin:0 0 36px;max-width:35em}
-.actions{display:flex;flex-wrap:wrap;gap:12px}
-
+/* ---------- buttons ---------- */
 .btn{
   display:inline-flex;align-items:center;gap:9px;
-  font:600 15px/1 var(--sans);text-decoration:none;
-  padding:14px 20px;border-radius:0;
+  font:600 14.5px/1 var(--sans);text-decoration:none;
+  padding:13px 19px;border-radius:8px;
   border:1px solid #000;background:var(--white);color:var(--navy);
-  transition:border-color .15s,background .15s,color .15s,transform .15s,box-shadow .15s;
+  cursor:pointer;
+  transition:transform .18s ease, box-shadow .18s ease, background .16s ease, color .16s ease, border-color .16s ease;
 }
-.btn:hover{background:#000;color:#fff;box-shadow:none}
+.btn:hover{
+  transform:translateY(-2px);
+  background:#000;color:#fff;
+  box-shadow:0 12px 24px -14px rgba(0,0,0,.45);
+}
 .btn svg{width:17px;height:17px;fill:currentColor;flex:none}
-.btn-primary{background:var(--blue-600);border-color:var(--blue-600);color:#fff}
-.btn-primary:hover{background:#fff;color:#000;border-color:#000}
-.btn-sm{padding:10px 14px;font-size:14px;border-radius:0}
-.btn-icon{padding:14px 15px}
+.btn-primary{background:#000;border-color:#000;color:#fff}
+.btn-primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-sm{padding:10px 14px;font-size:13.5px;border-radius:7px}
+.btn-icon{padding:13px 14px}
 .listen[hidden]{display:none}
 .listen .i-pause{display:none}
 .listen.playing .i-play{display:none}
 .listen.playing .i-pause{display:block}
-.listen-time{font-weight:500;color:var(--muted,#5b6b7f);font-variant-numeric:tabular-nums}
+.listen-time{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.listen:hover .listen-time{color:rgba(255,255,255,.8)}
+.wave-eq{display:none;align-items:center;gap:2px;height:13px}
+.listen.playing .wave-eq{display:inline-flex}
+.wave-eq i{display:block;width:2px;height:4px;background:currentColor;border-radius:2px;animation:eqbar .65s infinite ease-in-out alternate}
+.wave-eq i:nth-child(2){animation-delay:.15s}
+.wave-eq i:nth-child(3){animation-delay:.3s}
+@keyframes eqbar{from{height:4px}to{height:13px}}
 
-.portrait-wrap{position:relative;justify-self:end;width:min(100%,470px)}
-.portrait-wrap::before{
-  content:"";position:absolute;inset:20px -20px -20px 20px;z-index:0;
-  border-radius:0;background:#000;
+/* ---------- hero ---------- */
+.hero{position:relative;perspective:1400px}
+.hero .wrap{
+  position:relative;display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  gap:64px;align-items:center;padding-top:76px;padding-bottom:84px;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;
+  font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--accent)}
+h1{
+  font-family:var(--serif);
+  font-size:clamp(46px,6.4vw,84px);line-height:.98;letter-spacing:-.025em;
+  font-weight:600;color:var(--navy);margin:0 0 16px;
+}
+.place{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:15px;margin:0 0 24px}
+.place svg{width:16px;height:16px;fill:var(--accent);flex:none}
+.lede{font-family:var(--serif);font-size:20.5px;line-height:1.6;color:var(--ink);margin:0 0 32px;max-width:36em}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* 3D Multi-layer Portrait Stage */
+.portrait-stage{
+  perspective:1300px;
+  justify-self:end;
+  width:min(100%,420px);
+  padding:14px 12px 22px 24px;
+}
+.portrait-wrap{
+  position:relative;
+  width:100%;
+  aspect-ratio:4/5;
+  transform-style:preserve-3d;
+  transition:transform .16s ease-out;
+  will-change:transform;
+}
+.portrait-backplate{
+  position:absolute;inset:16px -18px -18px 18px;
+  background:#000;border-radius:4px;
+  transform:translateZ(-36px);
+  box-shadow:0 36px 70px -22px rgba(0,0,0,.42);
+}
+.portrait-wire{
+  position:absolute;inset:-14px 18px 18px -14px;
+  border:2px solid var(--accent);border-radius:4px;
+  transform:translateZ(-16px);
+  opacity:.82;pointer-events:none;
+}
+.portrait-frame{
+  position:absolute;inset:0;border-radius:4px;overflow:hidden;
+  background:#fff;border:1px solid rgba(0,0,0,.1);
+  transform:translateZ(0);
+  box-shadow:0 20px 44px -18px rgba(0,0,0,.28);
 }
 .portrait{
-  position:relative;z-index:1;display:block;width:100%;height:auto;
-  aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;
-  border-radius:0;border:0;
-  box-shadow:none;
+  display:block;width:100%;height:100%;
+  object-fit:cover;object-position:50% 28%;
+}
+.portrait-sheen{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.32), transparent 56%);
+  mix-blend-mode:soft-light;
+}
+.portrait-pill{
+  position:absolute;right:-16px;top:22px;
+  padding:8px 13px;border-radius:6px;background:#000;color:#fff;
+  font:600 12px/1 var(--sans);letter-spacing:.03em;
+  transform:translateZ(36px);
+  box-shadow:0 14px 28px -10px rgba(0,0,0,.45);
+  pointer-events:none;
 }
 .portrait-tag{
-  position:absolute;z-index:2;left:-32px;bottom:40px;
+  position:absolute;left:-28px;bottom:28px;
   display:flex;align-items:center;gap:12px;
-  background:var(--white);border:1px solid var(--rule);border-radius:6px;
-  padding:12px 18px 12px 12px;box-shadow:var(--shadow);text-decoration:none;
+  background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:8px;
+  padding:12px 16px 12px 12px;
+  box-shadow:0 20px 38px -14px rgba(0,0,0,.30);
+  text-decoration:none;
+  transform:translateZ(46px);
+  transition:border-color .15s, box-shadow .15s;
 }
-.portrait-tag .ti{width:38px;height:38px;border-radius:6px;background:var(--sky-100);display:grid;place-items:center;flex:none}
-.portrait-tag .ti svg{width:19px;height:19px;fill:var(--blue-700)}
-.portrait-tag b{display:block;font-family:var(--serif);font-style:italic;font-weight:600;font-size:17px;color:var(--navy);line-height:1.2}
-.portrait-tag span{display:block;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+.portrait-tag:hover{border-color:var(--accent);box-shadow:0 24px 42px -12px rgba(31,79,216,.34)}
+.portrait-tag .ti{width:36px;height:36px;border-radius:6px;background:var(--surface-2);display:grid;place-items:center;flex:none}
+.portrait-tag .ti svg{width:18px;height:18px;fill:var(--accent)}
+.portrait-tag b{display:block;font-family:var(--serif);font-style:italic;font-weight:600;font-size:16.5px;color:var(--navy);line-height:1.15}
+.portrait-tag span{display:block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);line-height:1.35}
 
-/* ---------- sections ---------- */
-.section{padding:100px 0}
-.section.alt{background:var(--white);border:0}
+/* ---------- sections & scroll reveal ---------- */
+.section{padding:68px 0}
+.reveal-3d{
+  opacity:0;
+  transform:perspective(1100px) translateY(24px) rotateX(4deg);
+  transition:opacity .65s cubic-bezier(.2,.8,.2,1), transform .65s cubic-bezier(.2,.8,.2,1);
+}
+.reveal-3d.in{opacity:1;transform:perspective(1100px) translateY(0) rotateX(0)}
+
 h2{
   font-family:var(--serif);
-  font-size:clamp(32px,4vw,48px);line-height:1.08;letter-spacing:-.02em;
+  font-size:clamp(30px,3.8vw,44px);line-height:1.08;letter-spacing:-.02em;
   font-weight:600;color:var(--navy);margin:0 0 28px;
 }
 h2::before{
-  display:block;margin-bottom:18px;padding-top:14px;border-top:1px solid #000;
-  font:600 12px/1 var(--sans);letter-spacing:.16em;color:var(--accent);
+  display:block;margin-bottom:14px;padding-top:12px;border-top:2px solid #000;
+  font:700 12px/1 var(--sans);letter-spacing:.16em;color:var(--accent);
 }
 #about h2,#book h2,#trainer h2,.card h2,#contact h2{counter-increment:sec}
 h2::before{content:counter(sec,decimal-leading-zero)}
 
-/* about */
-.split{display:grid;grid-template-columns:280px minmax(0,1fr);gap:64px;align-items:start}
-.split h2{margin:0}
-.about-text{font-family:var(--serif);font-size:20px;line-height:1.7;color:var(--ink);margin:0;max-width:40em}
-.edu-h{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-700);margin:44px 0 12px}
-.edu{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);max-width:40em}
-.edu li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
-.edu-y{font-size:14px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
-.edu b{display:block;font-size:17px;font-weight:600;line-height:1.4;color:var(--navy)}
-.edu li div span{display:block;font-size:15px;color:var(--muted)}
-
-/* book */
+/* ---------- 3D BOOK SHOWCASE ---------- */
 .book{
-  display:grid;grid-template-columns:210px minmax(0,1fr);gap:56px;align-items:center;
-  background:var(--white);border:0;border-bottom:1px solid #000;border-radius:0;
-  padding:8px 0 48px;box-shadow:none;
+  display:grid;
+  grid-template-columns:minmax(270px,340px) minmax(0,1fr);
+  gap:48px;align-items:center;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:18px;
+  padding:42px;
+  box-shadow:var(--shadow);
 }
-.cover-link{display:block;border-radius:5px 12px 12px 5px;overflow:hidden;box-shadow:0 28px 44px -24px rgba(0,0,0,.55);transition:transform .15s ease,box-shadow .15s ease}
-.cover-link:hover{transform:translateY(-2px);box-shadow:0 32px 50px -24px rgba(0,0,0,.6)}
-.cover-link img{display:block;width:100%;height:auto}
-.book-cta{display:flex;flex-wrap:wrap;gap:10px}
-.book p.book-meta{margin-top:16px;font-size:14px;line-height:1.7;color:var(--muted)}
-.book p.book-meta a{color:var(--accent)}
-.book-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 16px}
+.book-viewport{
+  display:flex;flex-direction:column;align-items:center;gap:18px;
+}
+.book-scene{
+  width:250px;height:362px;
+  perspective:1300px;
+  display:grid;place-items:center;
+  cursor:grab;user-select:none;touch-action:none;
+}
+.book-scene:active{cursor:grabbing}
+.book-3d{
+  position:relative;
+  width:220px;height:330px;
+  transform-style:preserve-3d;
+  transform:rotateX(-9deg) rotateY(-28deg);
+  will-change:transform;
+}
+.book-3d.smooth{transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+.book-face{position:absolute;backface-visibility:hidden}
+.book-front{
+  width:220px;height:330px;
+  transform:translateZ(18px);
+  border-radius:2px 5px 5px 2px;
+  overflow:hidden;background:#fff;
+  box-shadow:inset 6px 0 12px rgba(0,0,0,.13);
+}
+.book-front img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.book-front::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg, rgba(255,255,255,.28) 0%, transparent 42%, rgba(0,0,0,.08) 100%);
+}
+.book-back{
+  width:220px;height:330px;
+  transform:rotateY(180deg) translateZ(18px);
+  border-radius:5px 2px 2px 5px;
+  background:#111319;color:#F3F4F6;
+  padding:22px 19px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  border-top:8px solid var(--accent);
+}
+.book-back h4{font-family:var(--serif);font-style:italic;margin:0 0 8px;font-size:18px;color:#fff}
+.book-back p{font-family:var(--sans)!important;font-size:11.5px!important;line-height:1.52!important;color:#C4C9D4!important;margin:0}
+.book-back .isbn{
+  font-size:10.5px;letter-spacing:.05em;color:#8D95A5;
+  border-top:1px solid #2A2F3D;padding-top:10px;
+  display:flex;justify-content:space-between;
+}
+.book-spine{
+  width:36px;height:330px;left:0;top:0;
+  transform:rotateY(-90deg) translateZ(18px);
+  background:linear-gradient(90deg,#16389E,#1F4FD8 38%,#1941B5 100%);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  border-radius:2px 0 0 2px;
+}
+.book-spine span{
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  font:700 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;
+}
+.book-pages-right{
+  width:34px;height:324px;right:0;top:3px;
+  transform:rotateY(90deg) translateZ(17px);
+  background:repeating-linear-gradient(90deg,#F5F4F0 0 2px,#E2DFD7 2px 3px);
+  box-shadow:inset 0 0 8px rgba(0,0,0,.11);
+}
+.book-pages-top{
+  width:216px;height:34px;left:2px;top:0;
+  transform:rotateX(90deg) translateZ(17px);
+  background:repeating-linear-gradient(0deg,#F5F4F0 0 2px,#E2DFD7 2px 3px);
+}
+.book-pages-bottom{
+  width:216px;height:34px;left:2px;bottom:0;
+  transform:rotateX(-90deg) translateZ(17px);
+  background:repeating-linear-gradient(0deg,#E8E5DC 0 2px,#D5D1C5 2px 3px);
+}
+.book-floor-shadow{
+  width:206px;height:24px;border-radius:50%;
+  background:radial-gradient(closest-side, rgba(10,16,32,.30), transparent);
+  filter:blur(6px);margin-top:-16px;
+}
+.book-controls{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.book-controls button{
+  border:1px solid var(--rule);background:var(--surface-2);color:var(--ink);
+  font:600 11.5px/1 var(--sans);padding:7px 10px;border-radius:6px;cursor:pointer;
+  transition:all .15s;
+}
+.book-controls button:hover,.book-controls button.active{
+  background:var(--accent);color:#fff;border-color:var(--accent);
+}
+.book-drag-hint{font-size:12px;color:var(--muted);margin-top:-8px}
+
+.book-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px}
 .book h3{font-family:var(--serif);font-style:italic;font-weight:600;font-size:38px;line-height:1.1;color:var(--navy);margin:0}
+.book-title-link{color:inherit;text-decoration:none}
+.book-title-link:hover{color:var(--accent)}
 .badge{
-  font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
   color:#fff;background:#000;border-radius:999px;padding:6px 12px;
 }
-.book p{margin:0;font-family:var(--serif);font-size:18.5px;line-height:1.7;color:var(--ink)}
-.book-cta{margin-top:24px}
+.book p{margin:0;font-family:var(--serif);font-size:18px;line-height:1.68;color:var(--ink)}
+.book-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.book p.book-meta{margin-top:14px;font-family:var(--sans);font-size:13.5px;line-height:1.6;color:var(--muted)}
 
-/* trainer */
-.section.trainer{position:relative;overflow:hidden;background:var(--sky-50)}
-.trainer::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:radial-gradient(#D0D0D0 1px,transparent 1px);
-  background-size:22px 22px;
-  -webkit-mask-image:linear-gradient(90deg,transparent 45%,#000 100%);
-  mask-image:linear-gradient(90deg,transparent 45%,#000 100%);
+/* Six Physiological Reserves 3D Pillar Sculpture */
+.reserves-box{
+  margin-top:24px;padding:18px 20px;border-radius:12px;
+  background:var(--surface-2);border:1px solid var(--rule);
 }
-.trainer .wrap{position:relative}
-.trainer .stat{margin:0 0 22px}
-.trainer-lead{font-family:var(--serif);font-size:20px;line-height:1.7;color:var(--ink);margin:0 0 24px;max-width:40em}
-.trainer .pills{margin:0 0 32px}
-.trainer .pills li{background:var(--white)}
+.reserves-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.reserves-top strong{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.reserves-top span{font-size:12px;color:var(--muted)}
+.bars-3d{
+  position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;
+  align-items:end;height:122px;padding:14px 4px 26px;
+}
+.threshold-line{
+  position:absolute;left:0;right:0;bottom:56px;
+  border-top:1.5px dashed var(--accent);pointer-events:none;
+}
+.threshold-line span{
+  position:absolute;right:4px;top:-17px;font-size:10px;font-weight:700;letter-spacing:.04em;
+  color:var(--accent);background:var(--surface-2);padding:0 5px;
+}
+.bar-item{
+  position:relative;display:flex;flex-direction:column;align-items:center;
+  height:100%;justify-content:flex-end;cursor:pointer;
+  border:0;background:none;padding:0;
+}
+.bar-col{
+  width:26px;border-radius:4px 4px 2px 2px;
+  background:linear-gradient(135deg,#5C84F5,var(--accent) 55%,#12318E);
+  box-shadow:5px 5px 0 rgba(0,0,0,.13), inset 2px 2px 4px rgba(255,255,255,.35);
+  transform:skewY(-6deg);
+  transition:transform .24s cubic-bezier(.2,.8,.2,1), filter .2s;
+}
+.bar-item:hover .bar-col,.bar-item.active .bar-col{
+  transform:skewY(-6deg) translateY(-7px) scale(1.06);
+  filter:brightness(1.12);
+}
+.bar-label{
+  position:absolute;bottom:-22px;font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap;
+}
+.bar-item.active .bar-label{color:var(--accent)}
+.reserve-info{
+  margin-top:8px;padding-top:10px;border-top:1px solid var(--rule);
+  font-family:var(--sans)!important;font-size:13.5px!important;line-height:1.55!important;
+  color:var(--muted)!important;min-height:42px;
+}
+.reserve-info b{color:var(--ink)}
 
-/* interest cards */
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+/* ---------- 3D Trainer Slab ---------- */
+.section.trainer{padding:44px 0}
+.trainer-slab-wrap{perspective:1200px}
+.trainer-slab{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:18px;
+  padding:42px;
+  box-shadow:var(--shadow);
+  transform-style:preserve-3d;
+  transition:transform .16s ease-out, border-color .2s ease;
+}
+.trainer-slab:hover{border-color:rgba(31,79,216,.4)}
+.split{display:grid;grid-template-columns:280px minmax(0,1fr);gap:56px;align-items:start}
+.split h2{margin:0;transform:translateZ(18px)}
+.trainer .stat{margin:0 0 18px;transform:translateZ(24px)}
+.stat{display:flex;align-items:baseline;gap:12px}
+.stat b{
+  font-family:var(--serif);font-size:34px;font-weight:700;line-height:1;
+  width:46px;height:46px;border-radius:10px;background:#000;color:#fff;
+  display:grid;place-items:center;box-shadow:4px 4px 0 var(--accent);flex:none;
+}
+.stat span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.trainer-lead{font-family:var(--serif);font-size:19.5px;line-height:1.68;color:var(--ink);margin:0 0 22px;max-width:40em;transform:translateZ(12px)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none;transform:translateZ(18px)}
+.pills li{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#000;background:var(--surface-2);border:1px solid var(--rule);border-radius:999px;padding:6px 13px 6px 10px}
+.pills svg{width:14px;height:14px;fill:var(--accent);flex:none}
+.trainer .actions{transform:translateZ(22px)}
+
+/* ---------- 3D Interest Cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.card-slot{perspective:1200px}
+.card-slot.wide{grid-column:1/-1}
 .card{
+  position:relative;
   display:flex;flex-direction:column;gap:14px;
-  background:none;border:0;border-top:1px solid #000;border-radius:0;padding:22px 0 12px;
-  transition:background .2s;
+  height:100%;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:16px;
+  padding:30px;
+  box-shadow:var(--shadow);
+  transform-style:preserve-3d;
+  transition:transform .16s ease-out, border-color .2s ease, box-shadow .22s ease;
 }
-.cards{gap:40px 56px}
-.icon{width:auto;height:auto;background:none;display:block;margin-bottom:2px}
-.icon svg{width:26px;height:26px;fill:var(--blue-700)}
-.card h2{font-size:22px;letter-spacing:-.01em;margin:0}
-.card{position:relative}
-.card .icon{position:absolute;top:22px;right:0;margin:0}
-.card .icon svg{width:20px;height:20px;fill:#000}
-.card h2{font-size:26px;transition:color .15s}
+.card:hover{border-color:rgba(31,79,216,.48)}
+.card-glare{
+  position:absolute;inset:0;border-radius:16px;pointer-events:none;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(31,79,216,.09), transparent 58%);
+  opacity:0;transition:opacity .25s;
+}
+.card:hover .card-glare{opacity:1}
+.card .icon{
+  position:absolute;top:26px;right:26px;
+  width:40px;height:40px;border-radius:9px;
+  background:#000;color:#fff;display:grid;place-items:center;
+  box-shadow:4px 4px 0 var(--accent);
+  transform:translateZ(28px);
+}
+.card .icon svg{width:19px;height:19px;fill:currentColor}
+.card h2{font-size:27px;margin:0;padding-right:54px;transform:translateZ(20px);transition:color .15s}
 .card:hover h2{color:var(--accent)}
-.card h2::before{margin-bottom:12px;padding-top:0;border-top:0}
-.card p{margin:0;color:var(--muted);font-size:16px;line-height:1.7}
-.card .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
-.card-wide{grid-column:1/-1}
-.card-wide p{max-width:52em}
-.photo-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:8px 0 2px}
-.photo-strip img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--sky-100);transition:opacity .15s}
-.photo-strip:hover img{opacity:.9}
-#sport .links{margin-top:0}
-.stat{display:flex;align-items:baseline;gap:10px}
-.stat b{font-size:40px;font-weight:700;letter-spacing:-.02em;color:var(--navy);line-height:1}
-.stat span{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-700)}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.pills li{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#000;background:none;border:1px solid #000;border-radius:999px;padding:6px 12px 6px 10px}
-.pills svg{width:14px;height:14px;fill:currentColor;flex:none}
-/* contact */
+.card h2::before{margin-bottom:10px;padding-top:0;border-top:0}
+.card p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.68;transform:translateZ(10px)}
+.card-wide p{max-width:56em}
+.card .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px;transform:translateZ(24px)}
+
+/* 3D Fanned Photography Strip */
+.photo-strip{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;
+  margin:10px 0 8px;
+  perspective:1000px;transform-style:preserve-3d;
+}
+.photo-tile{
+  position:relative;border-radius:10px;overflow:hidden;
+  border:1px solid var(--rule);padding:0;background:var(--surface-2);
+  cursor:zoom-in;aspect-ratio:3/2;
+  transform:translateZ(18px) rotateY(var(--ry,0deg));
+  transition:transform .34s cubic-bezier(.2,.8,.2,1), box-shadow .34s ease;
+  box-shadow:0 14px 28px -14px rgba(0,0,0,.35);
+}
+.photo-tile:nth-child(1){--ry:6deg}
+.photo-tile:nth-child(2){--ry:2deg}
+.photo-tile:nth-child(3){--ry:-2deg}
+.photo-tile:nth-child(4){--ry:-6deg}
+.photo-tile:hover{
+  transform:translateZ(48px) rotateY(0deg) translateY(-6px) scale(1.04);
+  z-index:5;
+  box-shadow:0 26px 46px -14px rgba(0,0,0,.5);
+}
+.photo-tile img{display:block;width:100%;height:100%;object-fit:cover}
+.photo-tile span{
+  position:absolute;left:8px;bottom:8px;font:600 11px/1 var(--sans);
+  color:#fff;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  padding:4px 8px;border-radius:5px;
+}
+
+/* Tedey Thomson 136 BPM live equalizer */
+.bpm-viz{
+  display:flex;align-items:flex-end;gap:4px;height:28px;margin:2px 0 6px;
+  transform:translateZ(16px);
+}
+.bpm-viz i{
+  flex:1;max-width:9px;border-radius:3px;background:var(--accent);opacity:.26;
+  height:32%;transition:height .2s, opacity .2s;
+}
+.card:hover .bpm-viz i{opacity:.9;animation:trance .44s infinite ease-in-out alternate}
+.bpm-viz i:nth-child(odd){animation-delay:.11s}
+.bpm-viz i:nth-child(3n){animation-delay:.22s}
+.bpm-viz i:nth-child(4n){animation-delay:.33s}
+@keyframes trance{from{height:18%}to{height:100%}}
+
+/* ---------- About & 3D Education ---------- */
+.about-slab{
+  background:var(--surface);border:1px solid var(--rule);border-radius:18px;
+  padding:42px;box-shadow:var(--shadow);
+}
+.about-text{font-family:var(--serif);font-size:19.5px;line-height:1.7;color:var(--ink);margin:0;max-width:42em}
+.edu-h{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:36px 0 14px}
+.edu{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:42em}
+.edu li{
+  display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:baseline;
+  padding:14px 18px;border-radius:10px;
+  background:var(--surface-2);border:1px solid var(--rule);
+  transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.edu li:hover{
+  transform:translateY(-2px) translateX(4px);
+  border-color:rgba(31,79,216,.4);
+  box-shadow:0 12px 24px -16px rgba(0,0,0,.28);
+}
+.edu-y{font-size:13.5px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.edu b{display:block;font-size:16px;font-weight:600;line-height:1.4;color:var(--navy)}
+.edu li div span{display:block;font-size:14px;color:var(--muted)}
+
+/* ---------- Contact 3D Monolith ---------- */
+.contact-outer{padding:40px 0 72px}
 .contact{
-  position:relative;overflow:hidden;color:#fff;padding:112px 0 104px;
-  background:#000;
+  position:relative;overflow:hidden;color:#fff;
+  background:#0C0E14;
+  border-radius:22px;
+  padding:64px 52px;
+  box-shadow:0 34px 74px -24px rgba(0,0,0,.55);
+  border:1px solid rgba(77,123,255,.28);
 }
 .contact::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1px);
-  background-size:22px 22px;
-  -webkit-mask-image:linear-gradient(270deg,transparent 30%,#000 100%);
-  mask-image:linear-gradient(270deg,transparent 30%,#000 100%);
+  content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(31,79,216,.36), transparent 68%);
+  pointer-events:none;
 }
-.contact .wrap{position:relative}
 .contact h2{color:#fff}
-.contact h2::before{border-top-color:#fff;color:var(--accent-light)}
+.contact h2::before{border-top-color:rgba(255,255,255,.35);color:var(--accent-light)}
+.mail-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 30px}
 .mail{
-  display:inline-block;margin:0 0 34px;
+  display:inline-block;
   font-family:var(--serif);
-  font-size:clamp(24px,5.6vw,68px);font-weight:600;letter-spacing:-.025em;line-height:1.05;
+  font-size:clamp(22px,4.6vw,54px);font-weight:600;letter-spacing:-.025em;line-height:1.08;
   color:#fff;text-decoration:none;border-bottom:3px solid var(--accent-light);
-  transition:border-color .15s;overflow-wrap:anywhere;
+  transition:border-color .15s, color .15s;overflow-wrap:anywhere;
 }
 .mail:hover{border-color:#fff;color:var(--accent-light)}
-.contact .actions .btn{background:none;border-color:#fff;color:#fff}
-.contact .actions .btn:hover{background:var(--white);border-color:var(--white);color:#000;box-shadow:none}
+.copy-btn{
+  border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;
+  font:600 12.5px/1 var(--sans);padding:10px 14px;border-radius:8px;cursor:pointer;
+  transition:all .16s;
+}
+.copy-btn:hover{background:var(--accent);border-color:var(--accent)}
+.contact .actions .btn{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.25);color:#fff}
+.contact .actions .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 
-/* footer */
-footer{background:var(--white);border-top:1px solid #000}
-.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:28px;padding-bottom:34px}
+/* ---------- footer ---------- */
+footer{background:transparent}
+.foot{
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding-top:22px;padding-bottom:36px;border-top:1px solid var(--rule);
+}
 .foot p{margin:0;font-size:13.5px;color:var(--muted)}
+
+/* ---------- Lightbox ---------- */
+.lightbox{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(9,11,18,.90);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  display:none;place-items:center;padding:24px;
+}
+.lightbox.open{display:grid}
+.lb-inner{position:relative;max-width:min(960px,92vw);display:flex;flex-direction:column;align-items:center;gap:14px}
+.lb-inner img{max-width:100%;max-height:78vh;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.75);display:block}
+.lb-bar{display:flex;align-items:center;gap:12px;color:#fff;font-size:14px}
+.lb-btn{
+  border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;
+  font:600 13px/1 var(--sans);padding:9px 14px;border-radius:8px;cursor:pointer;
+}
+.lb-btn:hover{background:var(--accent);border-color:var(--accent)}
 
 /* ---------- responsive ---------- */
 @media (max-width:1120px){
-  /* The menu becomes a swipeable second row. Only that row sticks: the brand
-     and language row scrolls away (top is minus its height). */
   html{scroll-padding-top:60px}
   .topbar{top:-64px}
   .topbar .wrap{flex-wrap:wrap;height:auto;gap:0 24px}
@@ -356,40 +687,35 @@ footer{background:var(--white);border-top:1px solid #000}
   }
   .nav::-webkit-scrollbar{display:none}
   .nav a{flex:none;display:flex;align-items:center;height:44px;padding:0 11px;white-space:nowrap}
-  .nav a:focus-visible{outline-offset:-3px}
 }
 @media (max-width:980px){
-  .hero .wrap{grid-template-columns:1fr;gap:44px;padding-top:48px;padding-bottom:72px}
-  .portrait-wrap{order:-1;justify-self:start;width:min(72%,280px)}
-  .portrait-tag{left:auto;right:-40px;bottom:-32px}
-  .split{grid-template-columns:1fr;gap:0}
-  .split h2{margin-bottom:24px}
-  .cards{grid-template-columns:1fr 1fr}
-  .book{grid-template-columns:170px minmax(0,1fr);gap:36px;padding:36px}
+  .hero .wrap{grid-template-columns:1fr;gap:42px;padding-top:44px;padding-bottom:60px}
+  .portrait-stage{order:-1;justify-self:center;width:min(82%,300px);padding:12px}
+  .portrait-tag{left:auto;right:-14px;bottom:-18px}
+  .split,.book{grid-template-columns:1fr;gap:28px}
+  .book,.trainer-slab,.about-slab{padding:28px}
+  .contact{padding:44px 28px}
 }
-@media (max-width:660px){
+@media (max-width:680px){
   body{font-size:16px}
-  .wrap{padding:0 20px}
-  .section{padding:68px 0}
-  .contact{padding:72px 0}
+  .wrap{padding:0 18px}
+  .section{padding:48px 0}
   .lede,.about-text,.trainer-lead{font-size:17.5px}
   .cards{grid-template-columns:1fr}
-  .photo-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .nav{width:calc(100% + 40px);margin:0 -20px;padding:0 9px}
-  .book{grid-template-columns:1fr;gap:28px;padding:0 0 36px}
-  .book > div{display:flex;flex-direction:column}
-  .book .book-cta{order:1;margin:0 0 22px}
+  .photo-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .nav{width:calc(100% + 36px);margin:0 -18px;padding:0 9px}
+  .book > div:last-child{display:flex;flex-direction:column}
   .book .book-top{order:0}
+  .book .book-cta{order:1;margin:0 0 18px}
   .book p{order:2}
-  .cover-link{max-width:230px}
-  .cover{width:150px}
+  .book .reserves-box{order:3}
   .book h3{font-size:32px}
-  .portrait-tag{right:-28px;padding:10px 14px 10px 10px}
+  .bars-3d{gap:6px}
+  .bar-col{width:20px}
 }
 @media (max-width:480px){
-  /* Two main buttons and the LinkedIn icon share one row on phones. */
   .hero .actions{gap:8px}
-  .hero .actions .btn{padding:13px 14px;gap:7px}
+  .hero .actions .btn{padding:12px 13px;gap:7px}
 }
 @media (max-width:420px){
   .brand .name{display:none}
@@ -397,58 +723,29 @@ footer{background:var(--white);border-top:1px solid #000}
   .langs>*{padding:7px 6px}
 }
 @media (pointer:coarse){
-  /* Finger-sized targets: 44px wide, and the ::after reaches over the pill's
-     padding so the whole 44px-high switcher is tappable. */
   .langs>*{position:relative;min-width:44px;min-height:38px;padding:7px 6px}
   .langs>*::after{content:"";position:absolute;inset:-3px 0}
 }
 @media print{
   @page{margin:14mm 16mm}
-  body{font-size:11pt;line-height:1.5;color:#000}
-  .topbar,.skip,.langs,.listen,.portrait-tag,.hero::before,.contact::before,.trainer::before,.photo-strip,.btn svg,.icon{display:none!important}
-  .section.trainer{background:none}
+  body{background:#fff;font-size:11pt;line-height:1.5;color:#000}
+  #bg-canvas,.topbar,.skip,.langs,.listen,.portrait-tag,.portrait-pill,.portrait-wire,.portrait-backplate,.book-controls,.book-drag-hint,.reserves-box,.photo-strip,.bpm-viz,.copy-btn,.btn svg,.icon,.lightbox{display:none!important}
   .wrap{padding:0}
-  .hero .wrap{grid-template-columns:minmax(0,1fr) 130px;gap:28px;align-items:start;padding:0 0 12px}
-  .portrait-wrap{order:0;width:130px;justify-self:end}
-  .eyebrow{font-size:8pt;margin-bottom:10px}
-  .place{margin-bottom:12px}
-  .lede{margin-bottom:12px}
-  .hero .actions{display:none}
-  .contact .actions{gap:6px 18px}
-  .portrait-wrap::before{display:none}
-  h1{font-size:34pt}
-  .lede,.about-text{font-size:11.5pt}
-  .section,.contact{padding:18px 0}
-  .split{grid-template-columns:1fr;gap:0}
-  .book{grid-template-columns:90px 1fr;gap:20px;padding:8px 0 16px}
-  .book h3{font-size:20pt}
-  .cards{grid-template-columns:1fr 1fr;gap:16px 28px}
-  .card{padding:12px 0 0;break-inside:avoid}
-  .card h2{font-size:14pt}
-  h2{font-size:18pt;margin-bottom:10px;break-inside:avoid;break-after:avoid}
-  .book p{font-size:11pt}
-  .book p.book-meta{font-size:9pt}
-  .cover-link{box-shadow:none}
-  .card p{font-size:10pt}
-  .contact .wrap,.edu li{break-inside:avoid}
-  .about-text{max-width:none}
-  h2::before{margin-bottom:8px;padding-top:8px}
-  .btn{border:0;padding:0;font-weight:500;color:#000;background:none!important}
-  .btn-primary{color:#000}
-  .contact{background:#fff;color:#000}
+  .reveal-3d{opacity:1!important;transform:none!important}
+  .book,.trainer-slab,.about-slab,.card{box-shadow:none;border:0;padding:12px 0;transform:none!important}
+  .contact{background:#fff;color:#000;box-shadow:none;border:0;padding:18px 0}
   .contact h2,.mail,.contact .actions .btn{color:#000}
-  .contact h2::before{border-top-color:#000;color:var(--accent)}
-  .mail{font-size:18pt;border-bottom:0}
-  footer{border-top:0}
   a{text-decoration:none}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *{transition:none!important}
+  *{transition:none!important;animation:none!important}
+  .reveal-3d{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
 <a class="skip" href="#top">Pereiti prie turinio</a>
 
 <header class="topbar">
@@ -471,6 +768,7 @@ footer{background:var(--white);border-top:1px solid #000}
       <a lang="lt" hreflang="lt" href="/lt/" aria-current="true">LT</a>
     </div>
   </div>
+  <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
 </header>
 
 <main id="top">
@@ -500,35 +798,75 @@ footer{background:var(--white);border-top:1px solid #000}
         </div>
       </div>
 
-      <div class="portrait-wrap">
-        <img class="portrait" src="../img/tomas-lebedevas-portrait-480.jpg"
-             srcset="../img/tomas-lebedevas-portrait-480.jpg 480w, ../img/tomas-lebedevas-portrait-745.jpg 745w"
-             sizes="(max-width: 980px) 280px, 470px"
-             width="480" height="600"
-             alt="Tomas Lebedevas" fetchpriority="high" decoding="async">
-        <a class="portrait-tag" href="#book">
-          <span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h11a2 2 0 012 2v16a2 2 0 01-2 2H6a3 3 0 01-3-3V5a3 3 0 013-3zm0 2a1 1 0 00-1 1v11.2A3 3 0 016 16h11V4H6zm0 14a1 1 0 000 2h11v-2H6zm2-11h7v2H8V7zm0 4h5v2H8v-2z"/></svg></span>
-          <span><b>The Reserve</b><span>jau parduodama</span></span>
-        </a>
+      <div class="portrait-stage">
+        <div class="portrait-wrap" id="portrait-3d">
+          <div class="portrait-backplate" aria-hidden="true"></div>
+          <div class="portrait-wire" aria-hidden="true"></div>
+          <div class="portrait-frame">
+            <img class="portrait" src="../img/tomas-lebedevas-portrait-480.jpg"
+                 srcset="../img/tomas-lebedevas-portrait-480.jpg 480w, ../img/tomas-lebedevas-portrait-745.jpg 745w"
+                 sizes="(max-width: 980px) 280px, 420px"
+                 width="480" height="600"
+                 alt="Tomas Lebedevas" fetchpriority="high" decoding="async">
+            <div class="portrait-sheen" aria-hidden="true"></div>
+          </div>
+          <div class="portrait-pill" aria-hidden="true">tomaslebedevas.com</div>
+          <a class="portrait-tag" href="#book">
+            <span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h11a2 2 0 012 2v16a2 2 0 01-2 2H6a3 3 0 01-3-3V5a3 3 0 013-3zm0 2a1 1 0 00-1 1v11.2A3 3 0 016 16h11V4H6zm0 14a1 1 0 000 2h11v-2H6zm2-11h7v2H8V7zm0 4h5v2H8v-2z"/></svg></span>
+            <span><b>The Reserve</b><span>jau parduodama</span></span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="book">
+  <section class="section reveal-3d" id="book">
     <div class="wrap">
       <h2>Knyga</h2>
       <div class="book">
-        <a class="cover-link" href="https://www.amazon.com/dp/B0HKC567Q2" target="_blank" rel="noopener"
-           aria-label="„The Reserve“ svetainėje „Amazon“">
-          <img src="../img/the-reserve-cover-420.jpg"
-               srcset="../img/the-reserve-cover-420.jpg 420w, ../img/the-reserve-cover-840.jpg 840w"
-               sizes="(max-width: 760px) 220px, 210px" width="420" height="630"
-               alt="The Reserve: Exercise Physiology for Longevity — knygos viršelis"
-               loading="lazy" decoding="async">
-        </a>
+        <div class="book-viewport">
+          <div class="book-scene" id="book-scene">
+            <div class="book-3d" id="book-3d">
+              <div class="book-face book-front">
+                <img src="../img/the-reserve-cover-420.jpg"
+                     srcset="../img/the-reserve-cover-420.jpg 420w, ../img/the-reserve-cover-840.jpg 840w"
+                     sizes="220px" width="420" height="630"
+                     alt="The Reserve: Exercise Physiology for Longevity — knygos viršelis"
+                     loading="lazy" decoding="async">
+              </div>
+              <div class="book-face book-back">
+                <div>
+                  <h4>The Reserve</h4>
+                  <p>People do not lose function gradually: capacity declines smoothly, but independence goes in steps — on the day capacity falls below what an ordinary task demands.</p>
+                  <p style="margin-top:10px">Six physiological reserves, threshold science, and verified effect sizes turned into practical training.</p>
+                </div>
+                <div class="isbn">
+                  <span>277 pp · $24.99</span>
+                  <span>ISBN 979-8174986206</span>
+                </div>
+              </div>
+              <div class="book-face book-spine">
+                <span>THE RESERVE &nbsp;·&nbsp; TOMAS LEBEDEVAS</span>
+              </div>
+              <div class="book-face book-pages-right"></div>
+              <div class="book-face book-pages-top"></div>
+              <div class="book-face book-pages-bottom"></div>
+            </div>
+          </div>
+          <div class="book-floor-shadow" aria-hidden="true"></div>
+          <div class="book-controls" id="book-controls">
+            <button type="button" class="active" data-rot="-9,-28" data-ui="v34">3/4</button>
+            <button type="button" data-rot="0,0" data-ui="vFront">Front</button>
+            <button type="button" data-rot="0,90" data-ui="vSpine">Spine</button>
+            <button type="button" data-rot="0,180" data-ui="vBack">Back</button>
+            <button type="button" id="book-spin" data-ui="vSpin">Spin</button>
+          </div>
+          <span class="book-drag-hint" data-ui="dragHint">Drag book to rotate 360°</span>
+        </div>
+
         <div>
           <div class="book-top">
-            <h3>The Reserve</h3>
+            <h3><a class="book-title-link" href="https://www.amazon.com/dp/B0HKC567Q2" target="_blank" rel="noopener" aria-label="„The Reserve“ svetainėje „Amazon“">The Reserve</a></h3>
             <span class="badge">jau parduodama</span>
           </div>
           <p>Fizinio krūvio fiziologija ilgaamžiškumui, parašyta treneriams, kineziterapeutams ir gydytojams. Pradinis taškas: žmonės funkcijų nepraranda palaipsniui. Pajėgumas mažėja tolygiai, bet savarankiškumas dingsta laiptais, tą dieną, kai pajėgumas nukrenta žemiau to, ko reikalauja įprasta užduotis. Knyga seka šešias atsargas (aerobinį pajėgumą, jėgą, galią, kaulus, pusiausvyrą ir medžiagų apykaitą), parodo, kur yra kiekvienos slenkstis, ir paverčia duomenis treniruotėmis. Kiekvienas poveikio dydis turi šaltinį ir įvertinimą: patikrintas, tikėtinas arba nerastas.</p>
@@ -542,160 +880,212 @@ footer{background:var(--white);border-top:1px solid #000}
             </a>
           </div>
           <p class="book-meta">Minkštais viršeliais, 277 psl., 24,99 $ / 22,88 € · Kindle 12,99 $ · ISBN 979-8174986206</p>
+
+          <div class="reserves-box">
+            <div class="reserves-top">
+              <strong data-ui="resTitle">Six physiological reserves</strong>
+              <span data-ui="resSub">Click a pillar</span>
+            </div>
+            <div class="bars-3d" id="reserves-bars">
+              <div class="threshold-line"><span data-ui="resLine">Mobility threshold</span></div>
+              <button type="button" class="bar-item" data-idx="0"><span class="bar-col" style="height:80px"></span><span class="bar-label" data-ui="r0">Aerobic</span></button>
+              <button type="button" class="bar-item" data-idx="1"><span class="bar-col" style="height:74px"></span><span class="bar-label" data-ui="r1">Strength</span></button>
+              <button type="button" class="bar-item active" data-idx="2"><span class="bar-col" style="height:90px"></span><span class="bar-label" data-ui="r2">Power</span></button>
+              <button type="button" class="bar-item" data-idx="3"><span class="bar-col" style="height:64px"></span><span class="bar-label" data-ui="r3">Bone</span></button>
+              <button type="button" class="bar-item" data-idx="4"><span class="bar-col" style="height:68px"></span><span class="bar-label" data-ui="r4">Balance</span></button>
+              <button type="button" class="bar-item" data-idx="5"><span class="bar-col" style="height:76px"></span><span class="bar-label" data-ui="r5">Metabolic</span></button>
+            </div>
+            <p class="reserve-info" id="reserve-info"></p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section trainer" id="trainer">
-    <div class="wrap split">
-      <h2>Asmeninis treneris</h2>
-      <div>
-        <div class="stat"><b>B</b><span>sertifikuotas asmeninis treneris · Aeromix, 2022</span></div>
-        <p class="trainer-lead">Treniruoju hibridinius sportininkus ir suaugusiuosius, norinčius išlikti stipriems, sportiškiems ir savarankiškiems senstant. Pradedame nuo pokalbio, kelių paprastų testų ir kūno sudėties matavimo. Tada parašau planą, jungiantį jėgą ir ištvermę, ir koreguoju jį jums progresuojant; dirbant nuotoliu reguliariai pasitariame.</p>
-        <ul class="pills">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span>Gyvai, Vilniuje</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 011 1v11a1 1 0 01-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 01-1-1V5a1 1 0 011-1zm1 2v9h16V6H4z"/></svg><span>Nuotoliu</span></li>
-        </ul>
-        <div class="actions">
-          <a class="btn btn-primary" href="mailto:tomas.lebedevas@icloud.com?subject=Asmenin%C4%97s%20treniruot%C4%97s">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm1 2.3V17h16V7.3l-8 5.4-8-5.4zM5.8 7L12 11.2 18.2 7H5.8z"/></svg>
-            <span>Klausti dėl treniruočių</span>
-          </a>
+  <section class="section trainer reveal-3d" id="trainer">
+    <div class="wrap trainer-slab-wrap">
+      <div class="trainer-slab tilt-surface">
+        <div class="card-glare" aria-hidden="true"></div>
+        <div class="split">
+          <h2>Asmeninis treneris</h2>
+          <div>
+            <div class="stat"><b>B</b><span>sertifikuotas asmeninis treneris · Aeromix, 2022</span></div>
+            <p class="trainer-lead">Treniruoju hibridinius sportininkus ir suaugusiuosius, norinčius išlikti stipriems, sportiškiems ir savarankiškiems senstant. Pradedame nuo pokalbio, kelių paprastų testų ir kūno sudėties matavimo. Tada parašau planą, jungiantį jėgą ir ištvermę, ir koreguoju jį jums progresuojant; dirbant nuotoliu reguliariai pasitariame.</p>
+            <ul class="pills">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span>Gyvai, Vilniuje</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 011 1v11a1 1 0 01-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 01-1-1V5a1 1 0 011-1zm1 2v9h16V6H4z"/></svg><span>Nuotoliu</span></li>
+            </ul>
+            <div class="actions">
+              <a class="btn btn-primary" href="mailto:tomas.lebedevas@icloud.com?subject=Asmenin%C4%97s%20treniruot%C4%97s">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm1 2.3V17h16V7.3l-8 5.4-8-5.4zM5.8 7L12 11.2 18.2 7H5.8z"/></svg>
+                <span>Klausti dėl treniruočių</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section reveal-3d">
     <div class="wrap cards">
 
-      <article class="card card-wide" id="photography">
-        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M9 4L7.5 6H5a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-2.5L15 4H9zm3 3.5a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"/></svg></div>
-        <h2>Fotografija</h2>
-        <p>Kelionių, laukinės gamtos ir gatvės fotografija, per maždaug penkiolika metų sukaupta kelyje. Zebrai ir begemotai Tanzanijoje, Maroko skersgatviai ir dykuma, uostai ir turgūs Italijoje, Jungtinėse Valstijose ir kitur. 42 nuotraukų atranka, sugrupuota pagal vietas.</p>
-        <a class="photo-strip" href="https://tomaslebedevas.photography/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-          <img src="../img/photo/zebra-400.jpg" srcset="../img/photo/zebra-400.jpg 400w, ../img/photo/zebra-700.jpg 700w"
-               sizes="(max-width: 660px) 45vw, 280px" width="700" height="560" alt="" loading="lazy" decoding="async">
-          <img src="../img/photo/marrakech-400.jpg" srcset="../img/photo/marrakech-400.jpg 400w, ../img/photo/marrakech-700.jpg 700w"
-               sizes="(max-width: 660px) 45vw, 280px" width="700" height="467" alt="" loading="lazy" decoding="async">
-          <img src="../img/photo/hippo-400.jpg" srcset="../img/photo/hippo-400.jpg 400w, ../img/photo/hippo-700.jpg 700w"
-               sizes="(max-width: 660px) 45vw, 280px" width="700" height="467" alt="" loading="lazy" decoding="async">
-          <img src="../img/photo/harbour-400.jpg" srcset="../img/photo/harbour-400.jpg 400w, ../img/photo/harbour-700.jpg 700w"
-               sizes="(max-width: 660px) 45vw, 280px" width="700" height="467" alt="" loading="lazy" decoding="async">
-        </a>
-        <div class="links">
-          <a class="btn btn-sm btn-primary" href="https://tomaslebedevas.photography/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
-            <span>tomaslebedevas.photography</span>
-          </a>
-          <a class="btn btn-sm" href="https://www.instagram.com/tom.lebedev_photo/" target="_blank" rel="noopener">Instagram</a>
-          <a class="btn btn-sm" href="https://www.flickr.com/photos/188441274@N06/" target="_blank" rel="noopener">Flickr</a>
-          <a class="btn btn-sm" href="https://500px.com/p/TomasLebedevas" target="_blank" rel="noopener">500px</a>
-        </div>
-      </article>
+      <div class="card-slot wide">
+        <article class="card card-wide tilt-surface" id="photography">
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M9 4L7.5 6H5a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-2.5L15 4H9zm3 3.5a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"/></svg></div>
+          <h2>Fotografija</h2>
+          <p>Kelionių, laukinės gamtos ir gatvės fotografija, per maždaug penkiolika metų sukaupta kelyje. Zebrai ir begemotai Tanzanijoje, Maroko skersgatviai ir dykuma, uostai ir turgūs Italijoje, Jungtinėse Valstijose ir kitur. 42 nuotraukų atranka, sugrupuota pagal vietas.</p>
+          <div class="photo-strip" id="photo-strip">
+            <button type="button" class="photo-tile" data-caption="Tanzania">
+              <img src="../img/photo/zebra-400.jpg" srcset="../img/photo/zebra-400.jpg 400w, ../img/photo/zebra-700.jpg 700w" sizes="(max-width: 660px) 45vw, 280px" width="700" height="560" alt="Zebras in Tanzania" loading="lazy" decoding="async">
+              <span>Tanzania</span>
+            </button>
+            <button type="button" class="photo-tile" data-caption="Marrakech">
+              <img src="../img/photo/marrakech-400.jpg" srcset="../img/photo/marrakech-400.jpg 400w, ../img/photo/marrakech-700.jpg 700w" sizes="(max-width: 660px) 45vw, 280px" width="700" height="467" alt="Alleys of Marrakech" loading="lazy" decoding="async">
+              <span>Marrakech</span>
+            </button>
+            <button type="button" class="photo-tile" data-caption="Tanzania">
+              <img src="../img/photo/hippo-400.jpg" srcset="../img/photo/hippo-400.jpg 400w, ../img/photo/hippo-700.jpg 700w" sizes="(max-width: 660px) 45vw, 280px" width="700" height="467" alt="Hippos in Tanzania" loading="lazy" decoding="async">
+              <span>Wildlife</span>
+            </button>
+            <button type="button" class="photo-tile" data-caption="Harbour">
+              <img src="../img/photo/harbour-400.jpg" srcset="../img/photo/harbour-400.jpg 400w, ../img/photo/harbour-700.jpg 700w" sizes="(max-width: 660px) 45vw, 280px" width="700" height="467" alt="Harbour in Italy" loading="lazy" decoding="async">
+              <span>Harbour</span>
+            </button>
+          </div>
+          <div class="links">
+            <a class="btn btn-sm btn-primary" href="https://tomaslebedevas.photography/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
+              <span>tomaslebedevas.photography</span>
+            </a>
+            <a class="btn btn-sm" href="https://www.instagram.com/tom.lebedev_photo/" target="_blank" rel="noopener">Instagram</a>
+            <a class="btn btn-sm" href="https://www.flickr.com/photos/188441274@N06/" target="_blank" rel="noopener">Flickr</a>
+            <a class="btn btn-sm" href="https://500px.com/p/TomasLebedevas" target="_blank" rel="noopener">500px</a>
+          </div>
+        </article>
+      </div>
 
-      <article class="card" id="exploring">
-        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM1.5 21l7-12 4.6 7.6 2.6-3.9L22.5 21h-21z"/></svg></div>
-        <h2>Exploring</h2>
-        <p>Pavienės kelionės motociklu, filmuojamos pakeliui. Iš Vilniaus per Vidurio Europą, per Alpes ir Pirėnus iki Ispanijos ir Portugalijos, o atgal per Kroatiją ir Vengriją. Trumpi vaizdo įrašai iš kelio „Instagram“.</p>
-        <p>Kitos kelionės planuojamos „Peaks &amp; Miles“: maršrutai, atstumai ir geriausi mėnesiai tiems, kurie treniruojasi savo atostogoms. Naujausia kelionė: dešimt dienų Sicilijoje, viena iš jų – ant Etnos.</p>
-        <div class="links">
-          <a class="btn btn-sm btn-primary" href="https://peaksandmiles.com/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
-            <span>peaksandmiles.com</span>
-          </a>
-          <a class="btn btn-sm" href="https://www.instagram.com/tom.lebedev_exploring/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.42.4.68.8.9 1.4.17.4.37 1 .42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.05 1.2-.25 1.8-.42 2.2-.22.6-.48 1-.9 1.4-.4.42-.8.68-1.4.9-.4.17-1 .37-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.05-1.8-.25-2.2-.42-.6-.22-1-.48-1.4-.9-.42-.4-.68-.8-.9-1.4-.17-.4-.37-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.05-1.2.25-1.8.42-2.2.22-.6.48-1 .9-1.4.4-.42.8-.68 1.4-.9.4-.17 1-.37 2.2-.42C8.4 2.2 8.8 2.2 12 2.2zm0 3.1A6.7 6.7 0 1018.7 12 6.7 6.7 0 0012 5.3zm0 11a4.3 4.3 0 114.3-4.3 4.3 4.3 0 01-4.3 4.3zm6.9-11.3a1.6 1.6 0 11-1.6-1.6 1.6 1.6 0 011.6 1.6z"/></svg>
-            <span>@tom.lebedev_exploring</span>
-          </a>
-        </div>
-      </article>
+      <div class="card-slot">
+        <article class="card tilt-surface" id="exploring">
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM1.5 21l7-12 4.6 7.6 2.6-3.9L22.5 21h-21z"/></svg></div>
+          <h2>Exploring</h2>
+          <p>Pavienės kelionės motociklu, filmuojamos pakeliui. Iš Vilniaus per Vidurio Europą, per Alpes ir Pirėnus iki Ispanijos ir Portugalijos, o atgal per Kroatiją ir Vengriją. Trumpi vaizdo įrašai iš kelio „Instagram“.</p>
+          <p>Kitos kelionės planuojamos „Peaks &amp; Miles“: maršrutai, atstumai ir geriausi mėnesiai tiems, kurie treniruojasi savo atostogoms. Naujausia kelionė: dešimt dienų Sicilijoje, viena iš jų – ant Etnos.</p>
+          <div class="links">
+            <a class="btn btn-sm btn-primary" href="https://peaksandmiles.com/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
+              <span>peaksandmiles.com</span>
+            </a>
+            <a class="btn btn-sm" href="https://www.instagram.com/tom.lebedev_exploring/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.42.4.68.8.9 1.4.17.4.37 1 .42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.05 1.2-.25 1.8-.42 2.2-.22.6-.48 1-.9 1.4-.4.42-.8.68-1.4.9-.4.17-1 .37-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.05-1.8-.25-2.2-.42-.6-.22-1-.48-1.4-.9-.42-.4-.68-.8-.9-1.4-.17-.4-.37-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.05-1.2.25-1.8.42-2.2.22-.6.48-1 .9-1.4.4-.42.8-.68 1.4-.9.4-.17 1-.37 2.2-.42C8.4 2.2 8.8 2.2 12 2.2zm0 3.1A6.7 6.7 0 1018.7 12 6.7 6.7 0 0012 5.3zm0 11a4.3 4.3 0 114.3-4.3 4.3 4.3 0 01-4.3 4.3zm6.9-11.3a1.6 1.6 0 11-1.6-1.6 1.6 1.6 0 011.6 1.6z"/></svg>
+              <span>@tom.lebedev_exploring</span>
+            </a>
+          </div>
+        </article>
+      </div>
 
-      <article class="card" id="sport">
-        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 10h2V8h2.2v8H3.5v-2h-2v-4zm21 0h-2V8h-2.2v8h2.2v-2h2v-4zM7 5.5h3v13H7v-13zm7 0h3v13h-3v-13zM10 11h4v2h-4v-2z"/></svg></div>
-        <h2>Thomson Athletics</h2>
-        <p class="tag" style="font-style:italic">Siekis elitinio bendro fizinio pasirengimo: pasiekimai, dabartinės treniruotės, ateities tikslai.</p>
-        <p>Užrašai iš mano paties treniruočių: jėga ir ištvermė sporto salėje, kelyje, dviračiu ir baidare. Maratonai Drezdene, Ibicoje, Vilniuje ir Kaune, geriausias laikas 3:10, ir 72 km treniruotė Tenerifėje. Toliau, 2026 m. gruodį: penki maratonai Tenerifėje, ramiu tempu ir be skausmo, dėl malonumo, o ne dėl laiko. Planuoju ciklą, fiksuoju duomenis ir dalinuosi tuo, kas pasiteisino, ir kodėl.</p>
-        <div class="links">
-          <a class="btn btn-sm btn-primary" href="https://thomson-athletics.pages.dev/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
-            <span>Thomson Athletics</span>
-          </a>
-          <a class="btn btn-sm" href="https://www.instagram.com/tom.lebedev_sports/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.42.4.68.8.9 1.4.17.4.37 1 .42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.05 1.2-.25 1.8-.42 2.2-.22.6-.48 1-.9 1.4-.4.42-.8.68-1.4.9-.4.17-1 .37-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.05-1.8-.25-2.2-.42-.6-.22-1-.48-1.4-.9-.42-.4-.68-.8-.9-1.4-.17-.4-.37-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.05-1.2.25-1.8.42-2.2.22-.6.48-1 .9-1.4.4-.42.8-.68 1.4-.9.4-.17 1-.37 2.2-.42C8.4 2.2 8.8 2.2 12 2.2zm0 3.1A6.7 6.7 0 1018.7 12 6.7 6.7 0 0012 5.3zm0 11a4.3 4.3 0 114.3-4.3 4.3 4.3 0 01-4.3 4.3zm6.9-11.3a1.6 1.6 0 11-1.6-1.6 1.6 1.6 0 011.6 1.6z"/></svg>
-            <span>@tom.lebedev_sports</span>
-          </a>
-        </div>
-      </article>
+      <div class="card-slot">
+        <article class="card tilt-surface" id="sport">
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 10h2V8h2.2v8H3.5v-2h-2v-4zm21 0h-2V8h-2.2v8h2.2v-2h2v-4zM7 5.5h3v13H7v-13zm7 0h3v13h-3v-13zM10 11h4v2h-4v-2z"/></svg></div>
+          <h2>Thomson Athletics</h2>
+          <p class="tag" style="font-style:italic">Siekis elitinio bendro fizinio pasirengimo: pasiekimai, dabartinės treniruotės, ateities tikslai.</p>
+          <p>Užrašai iš mano paties treniruočių: jėga ir ištvermė sporto salėje, kelyje, dviračiu ir baidare. Maratonai Drezdene, Ibicoje, Vilniuje ir Kaune, geriausias laikas 3:10, ir 72 km treniruotė Tenerifėje. Toliau, 2026 m. gruodį: penki maratonai Tenerifėje, ramiu tempu ir be skausmo, dėl malonumo, o ne dėl laiko. Planuoju ciklą, fiksuoju duomenis ir dalinuosi tuo, kas pasiteisino, ir kodėl.</p>
+          <div class="links">
+            <a class="btn btn-sm btn-primary" href="https://thomson-athletics.pages.dev/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
+              <span>Thomson Athletics</span>
+            </a>
+            <a class="btn btn-sm" href="https://www.instagram.com/tom.lebedev_sports/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.42.4.68.8.9 1.4.17.4.37 1 .42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.05 1.2-.25 1.8-.42 2.2-.22.6-.48 1-.9 1.4-.4.42-.8.68-1.4.9-.4.17-1 .37-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.05-1.8-.25-2.2-.42-.6-.22-1-.48-1.4-.9-.42-.4-.68-.8-.9-1.4-.17-.4-.37-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.05-1.2.25-1.8.42-2.2.22-.6.48-1 .9-1.4.4-.42.8-.68 1.4-.9.4-.17 1-.37 2.2-.42C8.4 2.2 8.8 2.2 12 2.2zm0 3.1A6.7 6.7 0 1018.7 12 6.7 6.7 0 0012 5.3zm0 11a4.3 4.3 0 114.3-4.3 4.3 4.3 0 01-4.3 4.3zm6.9-11.3a1.6 1.6 0 11-1.6-1.6 1.6 1.6 0 011.6 1.6z"/></svg>
+              <span>@tom.lebedev_sports</span>
+            </a>
+          </div>
+        </article>
+      </div>
 
+      <div class="card-slot">
+        <article class="card tilt-surface" id="trainscience">
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v2h-1v5.3l5.6 9.4A2 2 0 0117.9 22H6.1a2 2 0 01-1.7-3.3L10 9.3V4H9V2zm3 8.5L8.6 16h6.8L12 10.5z"/></svg></div>
+          <h2>TrainScience</h2>
+          <p>Moksliniais tyrimais grįsta treniruočių laboratorija ilgaamžiškumui, jėgai ir ištvermei. Skaitome naujus tyrimus, paverčiame juos protokolais su aiškiu intensyvumu, apimtimi ir progresija, treniruojame žmones individualiai ar mažose grupėse, o testus darome prieš, per ir po. Tyrimų apžvalga seka naujausius straipsnius ir klinikinius tyrimus ir atnaujinama kas tris savaites. Nauja: kvėpavimo pratimų puslapis ir kliento programėlė, kurioje matomas planas, žymimos treniruotės ir gaunamos trenerio žinutės.</p>
+          <div class="links">
+            <a class="btn btn-sm btn-primary" href="https://trainscience.com/lt/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
+              <span>trainscience.com</span>
+            </a>
+            <a class="btn btn-sm" href="https://trainscience.com/research/" target="_blank" rel="noopener">
+              <span>Naujausi straipsniai</span>
+            </a>
+          </div>
+        </article>
+      </div>
 
-      <article class="card" id="trainscience">
-        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v2h-1v5.3l5.6 9.4A2 2 0 0117.9 22H6.1a2 2 0 01-1.7-3.3L10 9.3V4H9V2zm3 8.5L8.6 16h6.8L12 10.5z"/></svg></div>
-        <h2>TrainScience</h2>
-        <p>Moksliniais tyrimais grįsta treniruočių laboratorija ilgaamžiškumui, jėgai ir ištvermei. Skaitome naujus tyrimus, paverčiame juos protokolais su aiškiu intensyvumu, apimtimi ir progresija, treniruojame žmones individualiai ar mažose grupėse, o testus darome prieš, per ir po. Tyrimų apžvalga seka naujausius straipsnius ir klinikinius tyrimus ir atnaujinama kas tris savaites. Nauja: kvėpavimo pratimų puslapis ir kliento programėlė, kurioje matomas planas, žymimos treniruotės ir gaunamos trenerio žinutės.</p>
-        <div class="links">
-          <a class="btn btn-sm btn-primary" href="https://trainscience.com/lt/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
-            <span>trainscience.com</span>
-          </a>
-          <a class="btn btn-sm" href="https://trainscience.com/research/" target="_blank" rel="noopener">
-            <span>Naujausi straipsniai</span>
-          </a>
-        </div>
-      </article>
-
-      <article class="card" id="music">
-        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3v12.5a3.5 3.5 0 11-2-3.16V7.3l-8 1.6v8.6A3.5 3.5 0 118 14.34V5l12-2z"/></svg></div>
-        <h2>Tedey Thomson</h2>
-        <p>Mano trance slapyvardis: melodingas, euforiškas ir įkvepiantis, 132–140 BPM diapazone. Vardas kilo nuo rožinio pliušinio meškiuko, kurį vaikystėje gavau vietoj gimtadienio dovanos ir kuris daug metų buvo mano talismanas. Istorija yra svetainėje, o pirmieji kūriniai kuriami studijoje.</p>
-        <div class="links">
-          <a class="btn btn-sm btn-primary" href="https://tedeythomson.com/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
-            <span>tedeythomson.com</span>
-          </a>
-        </div>
-      </article>
+      <div class="card-slot">
+        <article class="card tilt-surface" id="music">
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3v12.5a3.5 3.5 0 11-2-3.16V7.3l-8 1.6v8.6A3.5 3.5 0 118 14.34V5l12-2z"/></svg></div>
+          <h2>Tedey Thomson</h2>
+          <p>Mano trance slapyvardis: melodingas, euforiškas ir įkvepiantis, 132–140 BPM diapazone. Vardas kilo nuo rožinio pliušinio meškiuko, kurį vaikystėje gavau vietoj gimtadienio dovanos ir kuris daug metų buvo mano talismanas. Istorija yra svetainėje, o pirmieji kūriniai kuriami studijoje.</p>
+          <div class="bpm-viz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="links">
+            <a class="btn btn-sm btn-primary" href="https://tedeythomson.com/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
+              <span>tedeythomson.com</span>
+            </a>
+          </div>
+        </article>
+      </div>
 
     </div>
   </section>
 
-  <section class="section" id="about">
-    <div class="wrap split">
-      <h2>Apie mane</h2>
-      <div>
-        <p class="about-text">Tomas Lebedevas studijavo fiziką Vilniaus universitete: įgijo kompiuterinės fizikos bakalauro, o vėliau aplinkos ir cheminės fizikos magistro laipsnį. Daugiau nei dešimtmetį dirba medicinos technologijų srityje ir prižiūri informacines sistemas, nuo kurių priklauso ligoninės ir laboratorijos. Jis taip pat aistringai žaidžia šachmatais: jo 2030 blitz reitingas „Chess.com“ patenka tarp 2 % geriausių svetainės žaidėjų.</p>
-        <h3 class="edu-h">Išsilavinimas</h3>
-        <ul class="edu">
-          <li><span class="edu-y">2013</span><div><b>Magistras, aplinkos ir cheminė fizika</b><span>Vilniaus universitetas</span></div></li>
-          <li><span class="edu-y">2011</span><div><b>Bakalauras, kompiuterinė fizika</b><span>Vilniaus universitetas</span></div></li>
-          <li><span class="edu-y">edX</span><div><b>Introduction to Solid-State Chemistry</b><span>MITx 3.091 · nuotolinis kursas</span></div></li>
-        </ul>
+  <section class="section reveal-3d" id="about">
+    <div class="wrap">
+      <div class="about-slab split">
+        <h2>Apie mane</h2>
+        <div>
+          <p class="about-text">Tomas Lebedevas studijavo fiziką Vilniaus universitete: įgijo kompiuterinės fizikos bakalauro, o vėliau aplinkos ir cheminės fizikos magistro laipsnį. Daugiau nei dešimtmetį dirba medicinos technologijų srityje ir prižiūri informacines sistemas, nuo kurių priklauso ligoninės ir laboratorijos. Jis taip pat aistringai žaidžia šachmatais: jo 2030 blitz reitingas „Chess.com“ patenka tarp 2 % geriausių svetainės žaidėjų.</p>
+          <h3 class="edu-h">Išsilavinimas</h3>
+          <ul class="edu">
+            <li><span class="edu-y">2013</span><div><b>Magistras, aplinkos ir cheminė fizika</b><span>Vilniaus universitetas</span></div></li>
+            <li><span class="edu-y">2011</span><div><b>Bakalauras, kompiuterinė fizika</b><span>Vilniaus universitetas</span></div></li>
+            <li><span class="edu-y">edX</span><div><b>Introduction to Solid-State Chemistry</b><span>MITx 3.091 · nuotolinis kursas</span></div></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="contact" id="contact">
+  <section class="contact-outer reveal-3d" id="contact">
     <div class="wrap">
-      <h2>Kontaktai</h2>
-      <a class="mail" href="mailto:tomas.lebedevas@icloud.com">tomas.lebedevas@icloud.com</a>
-      <div class="actions">
-        <a class="btn" href="https://www.linkedin.com/in/tomas-lebedevas" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 112.5 6 2.5 2.5 0 014.98 3.5zM3 8.98h4V21H3zM9.5 8.98h3.83v1.64h.05a4.2 4.2 0 013.78-2.08c4.04 0 4.79 2.66 4.79 6.12V21h-4v-5.5c0-1.31-.02-3-1.83-3s-2.12 1.43-2.12 2.9V21h-4z"/></svg>
-          <span>LinkedIn</span>
-        </a>
-        <a class="btn" href="https://tomaslebedevas.photography/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M9 4L7.5 6H5a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-2.5L15 4H9zm3 3.5a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"/></svg>
-          <span>tomaslebedevas.photography</span>
-        </a>
-        <a class="btn" href="https://www.instagram.com/tom.lebedev15/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.42.4.68.8.9 1.4.17.4.37 1 .42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.05 1.2-.25 1.8-.42 2.2-.22.6-.48 1-.9 1.4-.4.42-.8.68-1.4.9-.4.17-1 .37-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.05-1.8-.25-2.2-.42-.6-.22-1-.48-1.4-.9-.42-.4-.68-.8-.9-1.4-.17-.4-.37-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.05-1.2.25-1.8.42-2.2.22-.6.48-1 .9-1.4.4-.42.8-.68 1.4-.9.4-.17 1-.37 2.2-.42C8.4 2.2 8.8 2.2 12 2.2zm0 3.1A6.7 6.7 0 1018.7 12 6.7 6.7 0 0012 5.3zm0 11a4.3 4.3 0 114.3-4.3 4.3 4.3 0 01-4.3 4.3zm6.9-11.3a1.6 1.6 0 11-1.6-1.6 1.6 1.6 0 011.6 1.6z"/></svg>
-          <span>@tom.lebedev15</span>
-        </a>
-        <a class="btn" href="https://www.facebook.com/lebedevas" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z"/></svg>
-          <span>Facebook</span>
-        </a>
+      <div class="contact">
+        <h2>Kontaktai</h2>
+        <div class="mail-row">
+          <a class="mail" href="mailto:tomas.lebedevas@icloud.com">tomas.lebedevas@icloud.com</a>
+          <button type="button" class="copy-btn" id="copy-mail" data-ui="copyEmail">Copy email</button>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://www.linkedin.com/in/tomas-lebedevas" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 112.5 6 2.5 2.5 0 014.98 3.5zM3 8.98h4V21H3zM9.5 8.98h3.83v1.64h.05a4.2 4.2 0 013.78-2.08c4.04 0 4.79 2.66 4.79 6.12V21h-4v-5.5c0-1.31-.02-3-1.83-3s-2.12 1.43-2.12 2.9V21h-4z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a class="btn" href="https://tomaslebedevas.photography/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M9 4L7.5 6H5a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-2.5L15 4H9zm3 3.5a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"/></svg>
+            <span>tomaslebedevas.photography</span>
+          </a>
+          <a class="btn" href="https://www.instagram.com/tom.lebedev15/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.42.4.68.8.9 1.4.17.4.37 1 .42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.05 1.2-.25 1.8-.42 2.2-.22.6-.48 1-.9 1.4-.4.42-.8.68-1.4.9-.4.17-1 .37-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.05-1.8-.25-2.2-.42-.6-.22-1-.48-1.4-.9-.42-.4-.68-.8-.9-1.4-.17-.4-.37-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.05-1.2.25-1.8.42-2.2.22-.6.48-1 .9-1.4.4-.42.8-.68 1.4-.9.4-.17 1-.37 2.2-.42C8.4 2.2 8.8 2.2 12 2.2zm0 3.1A6.7 6.7 0 1018.7 12 6.7 6.7 0 0012 5.3zm0 11a4.3 4.3 0 114.3-4.3 4.3 4.3 0 01-4.3 4.3zm6.9-11.3a1.6 1.6 0 11-1.6-1.6 1.6 1.6 0 011.6 1.6z"/></svg>
+            <span>@tom.lebedev15</span>
+          </a>
+          <a class="btn" href="https://www.facebook.com/lebedevas" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z"/></svg>
+            <span>Facebook</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -709,6 +1099,18 @@ footer{background:var(--white);border-top:1px solid #000}
   </div>
 </footer>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview">
+  <div class="lb-inner">
+    <img id="lb-img" src="" alt="">
+    <div class="lb-bar">
+      <button type="button" class="lb-btn" id="lb-prev">←</button>
+      <span id="lb-cap"></span>
+      <button type="button" class="lb-btn" id="lb-next">→</button>
+      <button type="button" class="lb-btn" id="lb-close">✕</button>
+    </div>
+  </div>
+</div>
+
 <script>
 // Mark the section in view in the top navigation.
 (function(){
@@ -721,13 +1123,338 @@ footer{background:var(--white);border-top:1px solid #000}
       if (a && e.isIntersecting) {
         Object.keys(links).forEach(function(k){ links[k].removeAttribute("aria-current"); });
         a.setAttribute("aria-current", "true");
-        // On phones the menu is a swipeable strip: keep the current item in sight.
         const nav = a.parentNode;
         if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
       }
     });
   }, { rootMargin: "-35% 0px -55% 0px" });
   Object.keys(links).forEach(function(id){ const el = document.getElementById(id); if (el) io.observe(el); });
+})();
+
+// 3D Interactive Engine (runs identically on / and /lt/)
+(function(){
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 1. Reading progress bar
+  const bar = document.getElementById("scroll-bar");
+  function updateProgress(){
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar && max > 0) bar.style.width = Math.min(100, (window.scrollY / max) * 100) + "%";
+  }
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
+
+  // 2. 3D Scroll-Reveal Choreography
+  const reveals = document.querySelectorAll(".reveal-3d");
+  if (!reduced && "IntersectionObserver" in window) {
+    const rio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(function(el){ rio.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  // 3. Ambient 3D Perspective Grid & Floating Depth Nodes
+  const canvas = document.getElementById("bg-canvas");
+  if (canvas && canvas.getContext && !reduced) {
+    const ctx = canvas.getContext("2d");
+    let w = 0, h = 0, mx = 0, my = 0, tx = 0, ty = 0;
+    const pts = Array.from({ length: 34 }, function(_, i){
+      return {
+        x: (Math.random() - 0.5) * 1600,
+        y: (Math.random() - 0.5) * 1000,
+        z: 180 + Math.random() * 920,
+        vz: 0.28 + Math.random() * 0.45,
+        accent: i % 4 === 0
+      };
+    });
+    function resize(){
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resize);
+    window.addEventListener("pointermove", function(e){
+      mx = (e.clientX / w - 0.5) * 2;
+      my = (e.clientY / h - 0.5) * 2;
+    }, { passive: true });
+    resize();
+
+    function draw(){
+      tx += (mx - tx) * 0.05;
+      ty += (my - ty) * 0.05;
+      const scrollRatio = Math.min(1, window.scrollY / Math.max(1, document.documentElement.scrollHeight - h));
+      ctx.clearRect(0, 0, w, h);
+
+      // Architectural perspective grid
+      const horizon = h * (0.40 - scrollRatio * 0.08) - ty * 20;
+      ctx.strokeStyle = "rgba(31,79,216,0.055)";
+      ctx.lineWidth = 1;
+      for (let i = -14; i <= 14; i++) {
+        ctx.beginPath();
+        ctx.moveTo(w / 2 + i * 24 - tx * 12, horizon);
+        ctx.lineTo(w / 2 + i * (w / 7) - tx * 64, h + 120);
+        ctx.stroke();
+      }
+      for (let r = 1; r <= 8; r++) {
+        const y = horizon + Math.pow(r / 8, 1.8) * (h - horizon + 80);
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      // Floating 3D depth nodes
+      const focal = 520;
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        p.z -= p.vz;
+        if (p.z < 80) { p.z = 1100; p.x = (Math.random() - 0.5) * 1600; p.y = (Math.random() - 0.5) * 1000; }
+        const scale = focal / p.z;
+        const sx = w / 2 + (p.x - tx * 130) * scale;
+        const sy = h / 2 + (p.y - ty * 85 - scrollRatio * 180) * scale;
+        const rad = Math.max(1.1, 3.0 * scale);
+        ctx.fillStyle = p.accent ? "rgba(31,79,216,0.28)" : "rgba(17,17,17,0.11)";
+        ctx.beginPath(); ctx.arc(sx, sy, rad, 0, Math.PI * 2); ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  }
+
+  // 4. 3D Portrait Multi-Plane Tilt
+  const portrait = document.getElementById("portrait-3d");
+  if (portrait && !reduced) {
+    const sheen = portrait.querySelector(".portrait-sheen");
+    portrait.addEventListener("pointermove", function(e){
+      const r = portrait.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      portrait.style.transform = "rotateX(" + ((0.5 - y) * 18).toFixed(2) + "deg) rotateY(" + ((x - 0.5) * 22).toFixed(2) + "deg)";
+      if (sheen) { sheen.style.setProperty("--mx", (x * 100) + "%"); sheen.style.setProperty("--my", (y * 100) + "%"); }
+    });
+    portrait.addEventListener("pointerleave", function(){
+      portrait.style.transform = "rotateX(0deg) rotateY(0deg)";
+    });
+  }
+
+  // 5. Interactive 360-degree 3D Book
+  const scene = document.getElementById("book-scene");
+  const book = document.getElementById("book-3d");
+  const controls = document.getElementById("book-controls");
+  const spinBtn = document.getElementById("book-spin");
+  if (scene && book && controls) {
+    let rx = -9, ry = -28, dragging = false, sx = 0, sy = 0, vx = 0, vy = 0, autoSpin = false;
+    function renderBook(){ book.style.transform = "rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)"; }
+    scene.addEventListener("pointerdown", function(e){
+      dragging = true; autoSpin = false;
+      if (spinBtn) spinBtn.classList.remove("active");
+      book.classList.remove("smooth");
+      sx = e.clientX; sy = e.clientY; vx = 0; vy = 0;
+      scene.setPointerCapture(e.pointerId);
+    });
+    scene.addEventListener("pointermove", function(e){
+      if (!dragging) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      sx = e.clientX; sy = e.clientY;
+      ry += dx * 0.65;
+      rx = Math.max(-55, Math.min(55, rx - dy * 0.45));
+      vy = dx * 0.38; vx = -dy * 0.24;
+      renderBook();
+    });
+    scene.addEventListener("pointerup", function(){ dragging = false; });
+    scene.addEventListener("dblclick", function(){
+      autoSpin = false; if (spinBtn) spinBtn.classList.remove("active");
+      book.classList.add("smooth"); rx = -9; ry = -28; renderBook();
+    });
+    controls.addEventListener("click", function(e){
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      if (btn === spinBtn) {
+        autoSpin = !autoSpin;
+        spinBtn.classList.toggle("active", autoSpin);
+        book.classList.remove("smooth");
+        return;
+      }
+      autoSpin = false;
+      controls.querySelectorAll("button").forEach(function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+      const parts = btn.dataset.rot.split(",").map(Number);
+      book.classList.add("smooth"); rx = parts[0]; ry = parts[1]; renderBook();
+    });
+    if (!reduced) {
+      (function tick(){
+        if (autoSpin && !dragging) { ry += 0.45; renderBook(); }
+        else if (!dragging && (Math.abs(vy) > 0.05 || Math.abs(vx) > 0.05)) {
+          ry += vy; rx = Math.max(-55, Math.min(55, rx + vx));
+          vy *= 0.92; vx *= 0.92; renderBook();
+        }
+        requestAnimationFrame(tick);
+      })();
+    }
+  }
+
+  // 6. Localized 3D UI copy & Six Physiological Reserves
+  const UI3D = {
+    en: {
+      v34: "3/4", vFront: "Front", vSpine: "Spine", vBack: "Back", vSpin: "Spin",
+      dragHint: "Drag book to rotate 360°",
+      resTitle: "Six physiological reserves", resSub: "Click a pillar", resLine: "Mobility threshold",
+      r0: "Aerobic", r1: "Strength", r2: "Power", r3: "Bone", r4: "Balance", r5: "Metabolic",
+      copyEmail: "Copy email", copied: "Copied ✓",
+      reserves: [
+        "<b>Aerobic capacity (VO₂max):</b> The strongest single physiological predictor of longevity and daily stamina.",
+        "<b>Strength:</b> Force reserve that protects joints, posture, and functional independence across decades.",
+        "<b>Power (2.1 W/kg):</b> Sit-to-stand power declines faster than strength. Below 2.1 W/kg, the odds of losing mobility rise tenfold.",
+        "<b>Bone density:</b> Mechanical loading builds structural margin against fractures later in life.",
+        "<b>Balance:</b> Neuromuscular control and reactive stability keep one slip from ending independence.",
+        "<b>Metabolism:</b> Insulin sensitivity and muscle mass anchor energy regulation and healthspan."
+      ]
+    },
+    lt: {
+      v34: "3/4", vFront: "Viršelis", vSpine: "Nugarėlė", vBack: "Galas", vSpin: "Sukti",
+      dragHint: "Tempk knygą pele 360°",
+      resTitle: "Šešios fiziologinės atsargos", resSub: "Spustelėk stulpelį", resLine: "Judumo slenkstis",
+      r0: "Aerobika", r1: "Jėga", r2: "Galia", r3: "Kaulai", r4: "Pusiausv.", r5: "Metabol.",
+      copyEmail: "Kopijuoti el. paštą", copied: "Nukopijuota ✓",
+      reserves: [
+        "<b>Aerobinis pajėgumas (VO₂max):</b> Stipriausias fiziologinis ilgaamžiškumo ir kasdienės ištvermės rodiklis.",
+        "<b>Jėga:</b> Jėgos atsarga, sauganti sąnarius, laikyseną ir savarankiškumą bėgant dešimtmečiams.",
+        "<b>Galia (2,1 W/kg):</b> Atsistojimo galia mažėja greičiau nei jėga. Žemiau 2,1 W/kg judumo praradimo tikimybė išauga dešimteriopai.",
+        "<b>Kaulų tankis:</b> Mechaninė apkrova sukuria struktūrinę atsargą prieš lūžius vyresniame amžiuje.",
+        "<b>Pusiausvyra:</b> Neuroraumeninė kontrolė neleidžia vienam paslydimui atimti savarankiškumo.",
+        "<b>Medžiagų apykaita:</b> Jautrumas insulinui ir raumenų masė palaiko energijos pusiausvyrą bei sveiko gyvenimo trukmę."
+      ]
+    },
+    es: {
+      v34: "3/4", vFront: "Portada", vSpine: "Lomo", vBack: "Dorso", vSpin: "Girar",
+      dragHint: "Arrastra el libro 360°",
+      resTitle: "Seis reservas fisiológicas", resSub: "Pulsa un pilar", resLine: "Umbral de movilidad",
+      r0: "Aeróbico", r1: "Fuerza", r2: "Potencia", r3: "Hueso", r4: "Equilibrio", r5: "Metabólico",
+      copyEmail: "Copiar correo", copied: "Copiado ✓",
+      reserves: [
+        "<b>Capacidad aeróbica (VO₂max):</b> El predictor fisiológico más fuerte de longevidad y resistencia diaria.",
+        "<b>Fuerza:</b> Reserva mecánica que protege articulaciones, postura e independencia durante décadas.",
+        "<b>Potencia (2,1 W/kg):</b> La potencia cae antes que la fuerza. Por debajo de 2,1 W/kg, el riesgo de perder movilidad se multiplica por diez.",
+        "<b>Densidad ósea:</b> La carga mecánica crea margen estructural frente a fracturas con la edad.",
+        "<b>Equilibrio:</b> Control neuromuscular y estabilidad reactiva para evitar que una caída cambie tu autonomía.",
+        "<b>Metabolismo:</b> Sensibilidad a la insulina y masa muscular como base de la salud metabólica."
+      ]
+    },
+    de: {
+      v34: "3/4", vFront: "Cover", vSpine: "Rücken", vBack: "Rückseite", vSpin: "Drehen",
+      dragHint: "Buch 360° ziehen",
+      resTitle: "Sechs physiologische Reserven", resSub: "Säule anklicken", resLine: "Mobilitätsschwelle",
+      r0: "Aerob", r1: "Kraft", r2: "Leistung", r3: "Knochen", r4: "Balance", r5: "Stoffw.",
+      copyEmail: "E-Mail kopieren", copied: "Kopiert ✓",
+      reserves: [
+        "<b>Aerobe Kapazität (VO₂max):</b> Der stärkste physiologische Prädiktor für Langlebigkeit und Ausdauer.",
+        "<b>Kraft:</b> Kraftreserve für Gelenke, Haltung und Selbstständigkeit über Jahrzehnte.",
+        "<b>Schnellkraft (2,1 W/kg):</b> Leistung sinkt schneller als Kraft. Unter 2,1 W/kg steigt das Risiko für Mobilitätsverlust um das Zehnfache.",
+        "<b>Knochendichte:</b> Mechanische Belastung baut strukturelle Reserve gegen Frakturen im Alter auf.",
+        "<b>Gleichgewicht:</b> Neuromuskuläre Kontrolle schützt davor, dass ein Ausrutscher die Selbstständigkeit beendet.",
+        "<b>Stoffwechsel:</b> Insulinsensitivität und Muskelmasse stabilisieren Energiehaushalt und Gesundheitsspanne."
+      ]
+    },
+    fr: {
+      v34: "3/4", vFront: "Face", vSpine: "Dos", vBack: "Verso", vSpin: "Tourner",
+      dragHint: "Faites pivoter le livre à 360°",
+      resTitle: "Six réserves physiologiques", resSub: "Cliquer sur un pilier", resLine: "Seuil de mobilité",
+      r0: "Aérobie", r1: "Force", r2: "Puissance", r3: "Os", r4: "Équilibre", r5: "Métabol.",
+      copyEmail: "Copier l'e-mail", copied: "Copié ✓",
+      reserves: [
+        "<b>Capacité aérobie (VO₂max) :</b> Le meilleur prédicteur physiologique de longévité et d'endurance.",
+        "<b>Force :</b> Réserve mécanique qui protège articulations, posture et autonomie au fil des décennies.",
+        "<b>Puissance (2,1 W/kg) :</b> La puissance décline plus vite que la force. Sous 2,1 W/kg, le risque de perte de mobilité décuple.",
+        "<b>Densité osseuse :</b> La charge mécanique bâtit une marge structurelle contre les fractures.",
+        "<b>Équilibre :</b> Le contrôle neuromusculaire empêche une chute d'interrompre l'autonomie.",
+        "<b>Métabolisme :</b> Sensibilité à l'insuline et masse musculaire soutiennent la santé à long terme."
+      ]
+    }
+  };
+  let activeRes = 2;
+  const resInfo = document.getElementById("reserve-info");
+  function sync3DUi(){
+    const lang = UI3D[document.documentElement.lang] ? document.documentElement.lang : "en";
+    const d = UI3D[lang];
+    document.querySelectorAll("[data-ui]").forEach(function(el){
+      const k = el.getAttribute("data-ui");
+      if (d[k]) el.textContent = d[k];
+    });
+    if (resInfo) resInfo.innerHTML = d.reserves[activeRes];
+  }
+  const bars = document.getElementById("reserves-bars");
+  if (bars) {
+    bars.addEventListener("click", function(e){
+      const item = e.target.closest(".bar-item");
+      if (!item) return;
+      activeRes = Number(item.dataset.idx);
+      bars.querySelectorAll(".bar-item").forEach(function(b){ b.classList.toggle("active", b === item); });
+      sync3DUi();
+    });
+  }
+  document.addEventListener("tl:lang", sync3DUi);
+  sync3DUi();
+
+  // 7. 3D Tilt Surfaces
+  if (!reduced) {
+    document.querySelectorAll(".tilt-surface").forEach(function(card){
+      const glare = card.querySelector(".card-glare");
+      card.addEventListener("pointermove", function(e){
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        card.style.transform = "rotateX(" + ((0.5 - y) * 7.5).toFixed(2) + "deg) rotateY(" + ((x - 0.5) * 9.5).toFixed(2) + "deg) translateY(-3px)";
+        if (glare) { glare.style.setProperty("--mx", (x * 100) + "%"); glare.style.setProperty("--my", (y * 100) + "%"); }
+      });
+      card.addEventListener("pointerleave", function(){
+        card.style.transform = "rotateX(0deg) rotateY(0deg) translateY(0)";
+      });
+    });
+  }
+
+  // 8. Photography Lightbox with Keyboard Arrows
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lb-img");
+  const lbCap = document.getElementById("lb-cap");
+  const tiles = Array.prototype.slice.call(document.querySelectorAll(".photo-tile"));
+  let lbIdx = 0;
+  function showPhoto(i){
+    lbIdx = (i + tiles.length) % tiles.length;
+    const t = tiles[lbIdx];
+    const img = t.querySelector("img");
+    const src700 = img.getAttribute("src").replace("-400.jpg", "-700.jpg");
+    lbImg.src = src700;
+    lbImg.alt = img.alt;
+    lbCap.textContent = (t.dataset.caption || "") + " (" + (lbIdx + 1) + "/" + tiles.length + ")";
+    lb.classList.add("open");
+  }
+  tiles.forEach(function(t, i){ t.addEventListener("click", function(){ showPhoto(i); }); });
+  if (lb) {
+    document.getElementById("lb-prev").addEventListener("click", function(e){ e.stopPropagation(); showPhoto(lbIdx - 1); });
+    document.getElementById("lb-next").addEventListener("click", function(e){ e.stopPropagation(); showPhoto(lbIdx + 1); });
+    document.getElementById("lb-close").addEventListener("click", function(){ lb.classList.remove("open"); });
+    lb.addEventListener("click", function(e){ if (e.target === lb) lb.classList.remove("open"); });
+    window.addEventListener("keydown", function(e){
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") lb.classList.remove("open");
+      if (e.key === "ArrowLeft") showPhoto(lbIdx - 1);
+      if (e.key === "ArrowRight") showPhoto(lbIdx + 1);
+    });
+  }
+
+  // 9. One-click Email Copy
+  const copyBtn = document.getElementById("copy-mail");
+  if (copyBtn && navigator.clipboard) {
+    copyBtn.addEventListener("click", function(){
+      navigator.clipboard.writeText("tomas.lebedevas@icloud.com").then(function(){
+        const lang = UI3D[document.documentElement.lang] ? document.documentElement.lang : "en";
+        copyBtn.textContent = UI3D[lang].copied;
+        setTimeout(sync3DUi, 1800);
+      });
+    });
+  }
 })();
 </script>
 
